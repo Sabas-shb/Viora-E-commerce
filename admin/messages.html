@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Messages | VIORA Admin</title>
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<!-- FontAwesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<!-- Custom CSS -->
+<link href="css/global.css" rel="stylesheet"/>
+<style>
+        .main-content {
+            background-color: #f4f2ee;
+            /* Soft beige background */
+            min-height: calc(100vh - 60px);
+        }
+
+        .table thead th {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #6c757d;
+            border-bottom: 2px solid #dee2e6;
+            padding: 1rem;
+        }
+
+        .table tbody td {
+            vertical-align: middle;
+            padding: 1rem;
+            color: #495057;
+            font-size: 0.9rem;
+        }
+
+        .badge-unread {
+            background-color: #e9ecef;
+            color: #495057;
+            font-weight: 500;
+        }
+
+        .badge-replied {
+            background-color: rgba(46, 125, 50, 0.1);
+            color: #2E7D32;
+            font-weight: 500;
+        }
+
+        .search-container {
+            position: relative;
+            width: 300px;
+        }
+
+        .search-container .form-control {
+            border-radius: 20px;
+            padding-left: 35px;
+            background-color: #f8f9fa;
+            border: 1px solid #ced4da;
+        }
+
+        .search-container .fa-search {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #adb5bd;
+        }
+
+        .btn-view {
+            border-radius: 20px;
+            padding: 0.25rem 1rem;
+            font-size: 0.85rem;
+            border: 1px solid #ced4da;
+            background-color: transparent;
+            color: #495057;
+            transition: all 0.2s;
+        }
+
+        .btn-view:hover {
+            background-color: #f8f9fa;
+        }
+
+        .modal-body-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-label {
+            font-size: 0.75rem;
+            color: #6c757d;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .modal-value {
+            font-size: 0.95rem;
+            color: #212529;
+            font-weight: 500;
+        }
+
+        .modal-divider {
+            border-top: 1px solid #dee2e6;
+            margin: 1.5rem 0;
+        }
+    </style>
+</head>
+<body>
+<!-- Sidebar -->
+<div class="sidebar">
+<div class="sidebar-header">
+<h4 class="fw-bold text-success mb-0">VIORA</h4>
+</div>
+<div class="sidebar-content">
+<div class="nav-section-title">MAIN MENU</div>
+<nav class="nav flex-column mb-4">
+<a class="nav-link" href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+<a class="nav-link" href="order-management.html"><i class="fa-solid fa-cart-shopping"></i> Order
+                    Management</a>
+<a class="nav-link" href="customers.html"><i class="fa-solid fa-users"></i> Customers</a>
+<a class="nav-link active" href="messages.html"><i class="fa-regular fa-envelope"></i> Messages</a>
+<a class="nav-link" href="coupon.html"><i class="fa-solid fa-ticket"></i> Coupon Code</a>
+                <a class="nav-link" href="offers.html"><i class="fa-solid fa-tags"></i> Offers</a>
+<a class="nav-link" href="categories.html"><i class="fa-solid fa-layer-group"></i> Categories</a>
+<a class="nav-link" href="transaction.html"><i class="fa-solid fa-credit-card"></i> Transaction</a>
+<a class="nav-link" href="add-brand.html"><i class="fa-regular fa-star"></i> Brand</a>
+</nav>
+<div class="nav-section-title">PRODUCT</div>
+<nav class="nav flex-column mb-4">
+<a class="nav-link" href="add-product.html"><i class="fa-solid fa-circle-plus"></i> Add Products</a>
+
+<a class="nav-link" href="all-products.html"><i class="fa-solid fa-box"></i> Product List</a>
+<a class="nav-link" href="product-reviews.html"><i class="fa-regular fa-comment-dots"></i> Product
+                    Reviews</a>
+</nav>
+<div class="nav-section-title">ADMIN</div>
+<nav class="nav flex-column mb-4">
+<a class="nav-link" href="admin-role.html"><i class="fa-regular fa-circle-user"></i> Admin role</a>
+<a class="nav-link" href="control-authority.html"><i class="fa-solid fa-gear"></i> Control Authority</a>
+</nav>
+</div>
+<div class="sidebar-footer">
+<div class="d-flex align-items-center gap-3">
+<img alt="User" class="rounded-circle object-fit-cover thumb-sm" src="../images/frontimg.jpg"/>
+<div class="flex-grow-1">
+<h6 class="mb-0 small fw-bold">Admin User</h6>
+<p class="mb-0 small text-muted" style="font-size: 10px;">admin@viora.com</p>
+</div>
+<a class="text-muted" href="login.html"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+</div>
+<div class="mt-3">
+<a class="btn btn-sm btn-outline-success w-100" href="../home.html"><i class="fa-solid fa-store me-2"></i> Your Shop</a>
+</div>
+</div>
+</div>
+<!-- Main Content -->
+<div class="main-content">
+<!-- Header -->
+
+<!-- Header -->
+<div class="d-flex justify-content-between align-items-center mb-4 header-top">
+<h2 class="h5 fw-bold mb-0 page-title-dynamic">Messages</h2>
+<div class="d-flex align-items-center gap-3">
+<!-- Search -->
+<div class="position-relative d-none d-md-block">
+<input class="form-control form-control-sm rounded-pill ps-4 bg-light border-0" placeholder="Search data, users, or reports" style="width: 260px;" type="text"/>
+<i class="fa-solid fa-search position-absolute text-muted small" style="left: 12px; top: 9px;"></i>
+</div>
+<!-- Message Icon with Badge -->
+<a class="text-secondary position-relative text-decoration-none ms-2" href="messages.html">
+<i class="fa-regular fa-comment-dots fs-5"></i>
+<span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle" style="width: 12px; height: 12px; margin-top: 1px; margin-left: -5px;">
+<span class="visually-hidden">New messages</span>
+</span>
+</a>
+<!-- Bell Icon -->
+<a class="text-secondary text-decoration-none" href="#">
+<i class="fa-regular fa-bell fs-5"></i>
+</a>
+<!-- Profile Avatar Only -->
+<div class="dropdown ms-2">
+<a class="d-block text-decoration-none" data-bs-toggle="dropdown" href="#">
+<img alt="User" class="rounded-circle object-fit-cover shadow-sm border border-2 border-white" src="../images/frontimg.jpg" style="width: 32px; height: 32px;"/>
+</a>
+<ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+<li><a class="dropdown-item small" href="profile.html"><i class="fa-regular fa-user me-2"></i> Profile</a></li>
+<li><hr class="dropdown-divider"/></li>
+<li><a class="dropdown-item small text-danger" href="login.html"><i class="fa-solid fa-arrow-right-from-bracket me-2"></i> Logout</a></li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+<h5 class="mb-0 fw-bold">User Submissions</h5>
+<div class="d-flex gap-2">
+<button class="btn btn-sm btn-light border"><i class="fa-solid fa-filter me-1"></i> Filter</button>
+<button class="btn btn-sm btn-light border"><i class="fa-solid fa-download me-1"></i> Export</button>
+</div>
+</div>
+<!-- Table Card -->
+<div class="card border-0 shadow-sm rounded-3">
+<div class="card-body p-0">
+<div class="table-responsive">
+<table class="table mb-0 align-middle">
+<thead>
+<tr>
+<th>User Name</th>
+<th>Email</th>
+<th>Subject</th>
+<th>Date</th>
+<th class="text-center">Status</th>
+<th class="text-center">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="fw-bold">Alice Johnson</td>
+<td class="text-muted">alice@example.com</td>
+<td>Product Inquiry</td>
+<td>2025-02-20</td>
+<td class="text-center">
+<span class="badge badge-unread border rounded-pill px-3 py-2">Unread</span>
+</td>
+<td class="text-center">
+<button class="btn btn-view" data-bs-target="#messageModal" data-bs-toggle="modal" data-date="2025-02-20" data-email="alice@example.com" data-message="Hello, I'm interested in the Blue Ceramic Vase. Do you offer bulk discounts for 20+ units? Please let me know the pricing." data-name="Alice Johnson" data-subject="Product Inquiry">View</button>
+</td>
+</tr>
+<tr>
+<td class="fw-bold">Bob Smith</td>
+<td class="text-muted">bob@example.com</td>
+<td>Shipping Update</td>
+<td>2025-02-19</td>
+<td class="text-center">
+<span class="badge badge-replied border border-success-subtle rounded-pill px-3 py-2">Replied</span>
+</td>
+<td class="text-center">
+<button class="btn btn-view" data-bs-target="#messageModal" data-bs-toggle="modal" data-date="2025-02-19" data-email="bob@example.com" data-message="Hi, I noticed my order #12345 hasn't shipped yet. Can you provide an update?" data-name="Bob Smith" data-subject="Shipping Update">View</button>
+</td>
+</tr>
+<tr>
+<td class="fw-bold">Charlie Brown</td>
+<td class="text-muted">charlie@example.com</td>
+<td>Return Request</td>
+<td>2025-02-18</td>
+<td class="text-center">
+<span class="badge badge-unread border rounded-pill px-3 py-2">Unread</span>
+</td>
+<td class="text-center">
+<button class="btn btn-view" data-bs-target="#messageModal" data-bs-toggle="modal" data-date="2025-02-18" data-email="charlie@example.com" data-message="I received the wrong item. How can I initiate a return?" data-name="Charlie Brown" data-subject="Return Request">View</button>
+</td>
+</tr>
+<tr>
+<td class="fw-bold">Diana Ross</td>
+<td class="text-muted">diana@example.com</td>
+<td>General Question</td>
+<td>2025-02-17</td>
+<td class="text-center">
+<span class="badge badge-unread border rounded-pill px-3 py-2">Unread</span>
+</td>
+<td class="text-center">
+<button class="btn btn-view" data-bs-target="#messageModal" data-bs-toggle="modal" data-date="2025-02-17" data-email="diana@example.com" data-message="Do you restock items often? I'm looking for the sold out sunglasses." data-name="Diana Ross" data-subject="General Question">View</button>
+</td>
+</tr>
+<tr>
+<td class="fw-bold">Edward Norton</td>
+<td class="text-muted">edward@example.com</td>
+<td>Feedback</td>
+<td>2025-02-16</td>
+<td class="text-center">
+<span class="badge badge-replied border border-success-subtle rounded-pill px-3 py-2">Replied</span>
+</td>
+<td class="text-center">
+<button class="btn btn-view" data-bs-target="#messageModal" data-bs-toggle="modal" data-date="2025-02-16" data-email="edward@example.com" data-message="Just wanted to say the new collection is amazing. Keep it up!" data-name="Edward Norton" data-subject="Feedback">View</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="d-flex justify-content-between align-items-center p-3 border-top">
+<span class="text-muted small">Showing 1-10 of 50 messages</span>
+<nav>
+<ul class="pagination pagination-sm mb-0">
+<li class="page-item disabled"><a class="page-link border-0 text-muted bg-transparent" href="#">Previous</a></li>
+<li class="page-item active" style="--bs-pagination-active-bg: rgba(46, 125, 50, 0.2); --bs-pagination-active-border-color: transparent;">
+<a class="page-link text-success fw-bold rounded" href="#">1</a></li>
+<li class="page-item"><a class="page-link border-0 text-dark bg-transparent" href="#">2</a>
+</li>
+<li class="page-item"><a class="page-link border-0 text-dark bg-transparent" href="#">3</a>
+</li>
+<li class="page-item"><a class="page-link border-0 text-dark bg-transparent" href="#">Next</a></li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+</div>
+<!-- Message Details Modal -->
+<div aria-hidden="true" aria-labelledby="messageModalLabel" class="modal fade" id="messageModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered modal-lg">
+<div class="modal-content border-0 shadow" style="border-radius: 12px;">
+<div class="modal-header border-0 pb-0">
+<h5 class="modal-title fw-bold" id="messageModalLabel">Message Details</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body p-4 pt-3">
+<div class="d-flex justify-content-between align-items-start mb-3">
+<div>
+<div class="modal-label">From</div>
+<div class="modal-value" id="modalFrom">Alice Johnson</div>
+<div class="text-muted small" id="modalEmail">alice@example.com</div>
+</div>
+<div class="text-end">
+<div class="modal-label">Date Received</div>
+<div class="modal-value" id="modalDate">2025-02-20</div>
+</div>
+</div>
+<div class="modal-body-section">
+<div class="modal-label">Subject</div>
+<div class="modal-value" id="modalSubject">Product Inquiry</div>
+</div>
+<div class="modal-body-section bg-light p-3 rounded text-dark" id="modalMessageContent" style="font-size: 0.95rem; line-height: 1.5;">
+                        Hello, I'm interested in the Blue Ceramic Vase. Do you offer bulk discounts for 20+ units?
+                        Please let me know the pricing.
+                    </div>
+<div class="modal-divider"></div>
+<div class="modal-body-section">
+<div class="modal-label mb-2">Your Reply</div>
+<textarea class="form-control" placeholder="Type your response here..." rows="4" style="resize: none;"></textarea>
+</div>
+</div>
+<div class="modal-footer border-0 pt-0 justify-content-end">
+<button class="btn btn-dark px-4" data-bs-dismiss="modal" style="background-color: #2c3e50; border-radius: 6px;" type="button">
+<i class="fa-solid fa-paper-plane me-2"></i> Send Reply
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Toggle Button for Mobile -->
+<button class="sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+<script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const messageModal = document.getElementById('messageModal');
+            if (messageModal) {
+                messageModal.addEventListener('show.bs.modal', function (event) {
+                    // Button that triggered the modal
+                    const button = event.relatedTarget;
+
+                    // Extract info from data-* attributes
+                    const name = button.getAttribute('data-name');
+                    const email = button.getAttribute('data-email');
+                    const date = button.getAttribute('data-date');
+                    const subject = button.getAttribute('data-subject');
+                    const message = button.getAttribute('data-message');
+
+                    // Update the modal's content
+                    document.getElementById('modalFrom').textContent = name;
+                    document.getElementById('modalEmail').textContent = email;
+                    document.getElementById('modalDate').textContent = date;
+                    document.getElementById('modalSubject').textContent = subject;
+                    document.getElementById('modalMessageContent').textContent = message;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

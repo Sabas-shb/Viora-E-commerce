@@ -1,0 +1,228 @@
+/* Transaction Page Specific Styles */
+
+/* Filter Tabs */
+.transaction-tabs .nav-link {
+    color: #6c757d;
+    font-weight: 500;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    margin-right: 8px;
+    transition: all 0.2s;
+}
+
+.transaction-tabs .nav-link.active {
+    background-color: rgba(46, 125, 50, 0.1);
+    /* Light Green */
+    color: #2E7D32;
+    font-weight: 600;
+}
+
+.transaction-tabs .nav-link:hover:not(.active) {
+    background-color: #f8f9fa;
+    color: var(--admin-accent);
+}
+
+/* Search & Controls */
+.transaction-search {
+    position: relative;
+}
+
+.transaction-search .form-control {
+    padding-left: 36px;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+    background-color: #FAFAFA;
+}
+
+.transaction-search .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #adb5bd;
+}
+
+.control-btn {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    background: #fff;
+    color: #6c757d;
+    transition: all 0.2s;
+}
+
+.control-btn:hover {
+    background-color: #f8f9fa;
+    color: var(--admin-accent);
+    border-color: #d6d6d6;
+}
+
+/* Transaction Table */
+.transaction-table-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #f0f0f0;
+    overflow: hidden;
+}
+
+.transaction-table thead th {
+    background-color: rgba(46, 125, 50, 0.1);
+    /* Light Green Header */
+    color: #2E7D32;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 16px;
+    border-bottom: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.transaction-table tbody td {
+    padding: 16px;
+    vertical-align: middle;
+    font-size: 0.9rem;
+    color: var(--admin-text);
+    border-bottom: 1px solid #f8f9fa;
+}
+
+.transaction-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Status Badges (Dot + Text) */
+.status-dot-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.status-complete {
+    color: #2E7D32;
+}
+
+.status-complete .status-dot {
+    background-color: #2E7D32;
+}
+
+.status-pending {
+    color: #ffbf00;
+}
+
+.status-pending .status-dot {
+    background-color: #ffbf00;
+}
+
+.status-canceled {
+    color: #dc3545;
+}
+
+.status-canceled .status-dot {
+    background-color: #dc3545;
+}
+
+/* Action Link */
+.action-link {
+    color: #6c5ce7;
+    /* Purple/Blueish from reference */
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+}
+
+.action-link:hover {
+    color: #5a4ad1;
+    text-decoration: underline;
+}
+
+/* Pagination */
+.transaction-pagination .page-link {
+    border: 1px solid #e0e0e0;
+    color: #6c757d;
+    margin: 0 4px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    padding: 6px 12px;
+}
+
+.transaction-pagination .page-item.active .page-link {
+    background-color: rgba(46, 125, 50, 0.2);
+    border-color: rgba(46, 125, 50, 0.2);
+    color: #2E7D32;
+    font-weight: 600;
+}
+
+.transaction-pagination .page-link:hover {
+    background-color: #f8f9fa;
+    color: #2E7D32;
+}
+
+.transaction-pagination .page-item:first-child .page-link,
+.transaction-pagination .page-item:last-child .page-link {
+    border-radius: 4px;
+}
+
+/* Statistic Cards */
+.stat-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Quick Filters */
+.quick-filters .btn {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.75rem;
+    color: #6c757d;
+}
+
+.quick-filters .btn.active {
+    background-color: rgba(46, 125, 50, 0.1);
+    color: #2E7D32;
+    border-color: #2E7D32;
+    font-weight: 600;
+}
+
+.quick-filters .btn:hover:not(.active) {
+    background-color: #f8f9fa;
+    color: var(--admin-accent);
+}
+
+/* Date Range Inputs */
+.date-range-inputs input[type="date"] {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.6rem;
+    color: #495057;
+    background-color: #fff;
+}
+
+.date-range-inputs label {
+    font-size: 0.8rem;
+}
+
+.main-content {
+    background-color: #f4f2ee;
+    /* Soft beige background to match e-commerce dashboard feel */
+    min-height: calc(100vh - 60px);
+}
+
+/* Adjust card backgrounds to stand out against beige */
+.card {
+    background-color: #ffffff;
+}

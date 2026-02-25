@@ -1,0 +1,156 @@
+/* Home Page Specific Styles */
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://placehold.co/1920x800/1C1C1C/FFF?text=Luxury+Collection');
+    background-size: cover;
+    background-position: center;
+    height: 80vh;
+    min-height: 500px;
+}
+
+.letter-spacing-2 {
+    letter-spacing: 2px;
+}
+
+/* Animations */
+.fade-in-up {
+    animation: fadeInUp 1s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.delay-100 {
+    animation-delay: 0.1s;
+}
+
+.delay-200 {
+    animation-delay: 0.2s;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Card Hover Zoom */
+.card-hover-zoom {
+    overflow: hidden;
+}
+
+.card-hover-zoom img {
+    transition: transform 0.5s ease;
+}
+
+.card-hover-zoom:hover img {
+    transform: scale(1.05);
+}
+
+/* Filter Tabs */
+.product-filter-tabs .btn-link {
+    color: #999;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.product-filter-tabs .btn-link:hover,
+.product-filter-tabs .btn-link.active {
+    color: var(--color-text-primary);
+    position: relative;
+}
+
+.product-filter-tabs .btn-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 2px;
+    background-color: var(--color-accent);
+}
+
+/* Brand Logos */
+.grayscale-logos img {
+    filter: grayscale(100%);
+    opacity: 0.6;
+    transition: all 0.3s ease;
+    max-height: 40px;
+}
+
+.grayscale-logos img:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+}
+
+/* Newsletter Input */
+.newsletter-input {
+    border-radius: 30px 0 0 30px;
+    padding-left: 20px;
+}
+
+.newsletter-btn {
+    border-radius: 0 30px 30px 0;
+}
+
+/* Redesigned Small Category Cards */
+.category-card-medium {
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card-medium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0) 40%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.category-card-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+}
+
+.category-card-content h3 {
+    font-size: 1.5rem;
+    font-family: var(--font-heading);
+    letter-spacing: 0.5px;
+}
+
+.category-card-medium .arrow-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.category-card-medium:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.category-card-medium:hover .arrow-btn {
+    transform: translateX(5px);
+}

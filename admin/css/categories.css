@@ -1,0 +1,146 @@
+/* Categories Page Specific Styles */
+
+/* Discover Section */
+.discover-grid-wrapper {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.discover-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, auto);
+    gap: 16px;
+    overflow-x: auto;
+    padding: 4px;
+}
+
+/* Response Grid for smaller screens */
+@media (max-width: 1200px) {
+    .discover-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .discover-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .discover-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.category-discover-card {
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    height: 100%;
+}
+
+.category-discover-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border-color: var(--admin-accent);
+}
+
+.cat-icon-lg {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+    background-color: #f8f9fa;
+}
+
+.scroll-next-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    position: absolute;
+    top: 50%;
+    right: -20px;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+.scroll-next-btn:hover {
+    background: #f8f9fa;
+    color: var(--admin-accent);
+}
+
+/* Tabs Styling */
+.category-filter-bar {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 6px;
+    display: flex;
+    gap: 10px;
+    width: fit-content;
+}
+
+.cat-filter-tab {
+    padding: 6px 16px;
+    color: #666;
+    font-weight: 500;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.cat-filter-tab.active {
+    background: #fff;
+    color: var(--admin-accent);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    font-weight: 600;
+}
+
+.cat-filter-count {
+    color: var(--admin-accent);
+    margin-left: 4px;
+    font-size: 11px;
+}
+
+/* Table Header Customization */
+.table-green-header thead th {
+    background-color: rgba(46, 125, 50, 0.08) !important;
+    color: var(--admin-text);
+    border-bottom: none;
+    font-weight: 600;
+    padding: 16px;
+}
+
+.table-green-header tbody td {
+    padding: 16px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f8f9fa;
+}
+
+.table-green-header tbody tr:hover {
+    background-color: #fcfcfc;
+}
+
+/* Pagination Adjustments */
+.page-item.active .page-link {
+    background-color: rgba(46, 125, 50, 0.1);
+    /* Light green background */
+    color: var(--admin-accent);
+    border-color: transparent;
+    font-weight: 600;
+}

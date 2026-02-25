@@ -1,0 +1,122 @@
+/* Product Listing Page Styles */
+
+/* Page Banner */
+.page-banner {
+    background: url('../../images/shopimg.png');
+    background-size: cover;
+    background-position: center;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+/* Sidebar Filters */
+.filter-sidebar {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.filter-title {
+    font-weight: 600;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.filter-group {
+    margin-bottom: 25px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 20px;
+}
+
+.filter-group:last-child {
+    border-bottom: none;
+}
+
+/* Custom Checkbox */
+.form-check-input:checked {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+/* Color Swatches */
+.color-swatch-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.color-swatch {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.color-swatch.active {
+    border-color: var(--color-text-primary);
+    transform: scale(1.1);
+}
+
+/* Pagination */
+.pagination .page-link {
+    color: var(--color-text-primary);
+    border: none;
+    margin: 0 5px;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+}
+
+.pagination .page-link.active,
+.pagination .page-link:hover {
+    background-color: var(--color-accent);
+    color: white;
+}
+
+.pagination .page-link:focus {
+    box-shadow: none;
+}
+
+/* Responsive Sidebar Offcanvas Trigger */
+.filter-toggle-btn {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    .filter-toggle-btn {
+        display: inline-block;
+        margin-bottom: 1rem;
+    }
+
+    .filter-sidebar-col {
+        display: none;
+        /* In real implementation, this would be an offcanvas */
+    }
+
+    /* Simplified mobile view for prototype */
+    .filter-sidebar-col.show-mobile {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1050;
+        height: 100vh;
+        width: 80%;
+        max-width: 300px;
+        overflow-y: auto;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    }
+}

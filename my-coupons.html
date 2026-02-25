@@ -1,0 +1,277 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Coupons | VIORA</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="user/css/global.css">
+    <link rel="stylesheet" href="user/css/account.css">
+    <style>
+        .coupon-card {
+            border: 1px dashed #ced4da;
+            background-color: #f8f9fa;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .coupon-card:hover {
+            border-color: #198754;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .coupon-card::before,
+        .coupon-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background-color: #fff;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            border: 1px dashed #ced4da;
+            z-index: 1;
+        }
+
+        .coupon-card::before {
+            left: -10px;
+            border-right-color: transparent;
+            border-top-color: transparent;
+            border-bottom-color: transparent;
+        }
+
+        .coupon-card::after {
+            right: -10px;
+            border-left-color: transparent;
+            border-top-color: transparent;
+            border-bottom-color: transparent;
+        }
+
+        .coupon-code {
+            font-family: monospace;
+            letter-spacing: 1px;
+            background: #fff;
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: 1px solid #e9ecef;
+            display: inline-block;
+        }
+
+        .coupon-expired {
+            opacity: 0.6;
+        }
+
+        .coupon-expired::before,
+        .coupon-expired::after {
+            border-color: #e9ecef;
+        }
+
+        .coupon-expired:hover {
+            border-color: #ced4da;
+            transform: none;
+            box-shadow: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top bg-white border-bottom py-3">
+        <div class="container-fluid px-4 px-lg-5">
+            <a class="navbar-brand font-heading fw-bold fs-3 text-dark" style="letter-spacing: 2px;" href="home.html">VIORA</a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <i class="fa-solid fa-bars fs-4"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3">
+                    <li class="nav-item"><a class="nav-link " href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link " href="product.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link " href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link " href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex gap-4 align-items-center justify-content-center mt-3 mt-lg-0">
+                    <a href="#" class="text-dark text-decoration-none"><i class="fa-solid fa-magnifying-glass fs-5"></i></a>
+                    <div class="dropdown">
+                        <a href="#" class="text-dark dropdown-toggle text-decoration-none" role="button" data-bs-toggle="dropdown">
+                            <i class="fa-regular fa-user fs-5"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2">
+                            <li><a class="dropdown-item" href="login.html">Login</a></li>
+                            <li><a class="dropdown-item" href="signup.html">Register</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="account.html">My Account</a></li>
+                            <li><a class="dropdown-item text-danger" href="login.html">Logout</a></li>
+                        </ul>
+                    </div>
+                    <a href="wishlist.html" class="text-dark text-decoration-none"><i class="fa-regular fa-heart fs-5"></i></a>
+                    <a href="cart.html" class="text-dark text-decoration-none position-relative">
+                        <i class="fa-solid fa-bag-shopping fs-5"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle bg-accent text-white d-flex justify-content-center align-items-center" 
+                              style="width: 16px; height: 16px; font-size: 0.6rem; padding: 0;">2</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <section class="container my-5">
+        <h2 class="font-heading mb-4">My Account</h2>
+
+        <div class="row g-4">
+            <!-- Sidebar -->
+            <div class="col-lg-3">
+                <div class="account-sidebar">
+                    <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom">
+                        <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center text-white"
+                            style="width: 50px; height: 50px;">
+                            <i class="fa-solid fa-user fs-4"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0">John Doe</h6>
+                            <p class="text-muted small mb-0">john@example.com</p>
+                        </div>
+                    </div>
+
+                    <nav class="nav flex-column account-nav">
+                        <a class="nav-link" href="account.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+                        <a class="nav-link" href="my-orders.html"><i class="fa-solid fa-box-open"></i> My
+                            Orders</a>
+                        <a class="nav-link" href="my-returns.html"><i class="fa-solid fa-rotate-left"></i> Returns</a>
+                        <a class="nav-link active" href="my-coupons.html"><i class="fa-solid fa-ticket"></i> My
+                            Coupons</a>
+                        <a class="nav-link" href="wishlist.html"><i class="fa-regular fa-heart"></i> Wishlist</a>
+                        <a class="nav-link text-danger mt-3" href="login.html"><i
+                                class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Coupons Content -->
+            <div class="col-lg-9">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="mb-0 font-heading">My Coupons</h5>
+                    </div>
+                    <div class="card-body p-4">
+
+                        <!-- Tabs -->
+                        <ul class="nav nav-tabs mb-4" id="couponTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active text-dark" id="active-tab" data-bs-toggle="tab"
+                                    data-bs-target="#active" type="button" role="tab" aria-selected="true">Active
+                                    Coupons</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link text-muted" id="expired-tab" data-bs-toggle="tab"
+                                    data-bs-target="#expired" type="button" role="tab" aria-selected="false">Expired /
+                                    Used</button>
+                            </li>
+                        </ul>
+
+                        <!-- Tab Content -->
+                        <div class="tab-content" id="couponTabsContent">
+                            <!-- Active Coupons -->
+                            <div class="tab-pane fade show active" id="active" role="tabpanel"
+                                aria-labelledby="active-tab">
+                                <div class="row g-4">
+                                    <!-- Coupon 1 -->
+                                    <div class="col-md-6">
+                                        <div
+                                            class="coupon-card p-4 rounded text-center h-100 d-flex flex-column justify-content-center">
+                                            <div class="text-success mb-2"><i class="fa-solid fa-tag fs-3"></i></div>
+                                            <h4 class="fw-bold mb-1">20% OFF</h4>
+                                            <p class="text-muted small mb-3">On orders above ₹100</p>
+                                            <div class="mb-3">
+                                                <span class="coupon-code fw-bold">VIORA20</span>
+                                                <button class="btn btn-sm btn-outline-secondary ms-2"
+                                                    onclick="navigator.clipboard.writeText('VIORA20')"
+                                                    title="Copy Code"><i class="fa-regular fa-copy"></i></button>
+                                            </div>
+                                            <p class="mb-0 small text-danger"><i class="fa-regular fa-clock me-1"></i>
+                                                Expires: Dec 31, 2026</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Coupon 2 -->
+                                    <div class="col-md-6">
+                                        <div
+                                            class="coupon-card p-4 rounded text-center h-100 d-flex flex-column justify-content-center">
+                                            <div class="text-primary mb-2"><i class="fa-solid fa-gift fs-3"></i></div>
+                                            <h4 class="fw-bold mb-1">₹50 FLAT OFF</h4>
+                                            <p class="text-muted small mb-3">On your first luxury watch purchase</p>
+                                            <div class="mb-3">
+                                                <span class="coupon-code fw-bold">WATCH50</span>
+                                                <button class="btn btn-sm btn-outline-secondary ms-2"
+                                                    onclick="navigator.clipboard.writeText('WATCH50')"
+                                                    title="Copy Code"><i class="fa-regular fa-copy"></i></button>
+                                            </div>
+                                            <p class="mb-0 small text-danger"><i class="fa-regular fa-clock me-1"></i>
+                                                Expires: Oct 15, 2026</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Expired Coupons -->
+                            <div class="tab-pane fade" id="expired" role="tabpanel" aria-labelledby="expired-tab">
+                                <div class="row g-4">
+                                    <!-- Coupon 3 -->
+                                    <div class="col-md-6">
+                                        <div
+                                            class="coupon-card coupon-expired p-4 rounded text-center h-100 d-flex flex-column justify-content-center bg-light">
+                                            <div class="text-muted mb-2"><i class="fa-solid fa-sun fs-3"></i></div>
+                                            <h4 class="fw-bold text-muted mb-1">10% OFF</h4>
+                                            <p class="text-muted small mb-3">Summer collection special</p>
+                                            <div class="mb-3">
+                                                <span
+                                                    class="coupon-code text-muted text-decoration-line-through">SUMMER10</span>
+                                            </div>
+                                            <p class="mb-0 small text-muted">Expired: Aug 30, 2026</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Coupon 4 -->
+                                    <div class="col-md-6">
+                                        <div
+                                            class="coupon-card coupon-expired p-4 rounded text-center h-100 d-flex flex-column justify-content-center bg-light">
+                                            <div class="text-muted mb-2"><i class="fa-solid fa-check-circle fs-3"></i>
+                                            </div>
+                                            <h4 class="fw-bold text-muted mb-1">Free Shipping</h4>
+                                            <p class="text-muted small mb-3">Welcome bonus</p>
+                                            <div class="mb-3">
+                                                <span
+                                                    class="coupon-code text-muted text-decoration-line-through">WELCOMEFS</span>
+                                            </div>
+                                            <p class="mb-0 small text-muted text-success"><i
+                                                    class="fa-solid fa-check me-1"></i> Used on Order #ORD-8823</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="user/js/main.js"></script>
+</body>
+
+</html>
+
+
+

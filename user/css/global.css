@@ -1,0 +1,273 @@
+/* Viora Global Styles */
+
+/* 1. Fonts & Variables */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    /* Colors */
+    --color-bg: #F6F3EE;
+    --color-text-primary: #1C1C1C;
+    --color-accent: #B08968;
+    --color-accent-hover: #8C5A3C;
+    --color-white: #FFFFFF;
+    --color-light-gray: #E5E5E5;
+
+    /* Typography */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+
+    /* Spacing */
+    --spacing-unit: 8px;
+
+    /* Effects */
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+    --radius-card: 12px;
+}
+
+/* 2. Base Styles */
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 14px;
+    /* Base size 14px */
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: 32px;
+}
+
+/* Slightly larger for Hero */
+h2 {
+    font-size: 26px;
+}
+
+h3 {
+    font-size: 22px;
+}
+
+h4 {
+    font-size: 18px;
+}
+
+h5 {
+    font-size: 16px;
+}
+
+h6 {
+    font-size: 14px;
+}
+
+p {
+    font-size: 14px;
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--color-text-primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-size: 14px;
+}
+
+a:hover {
+    color: var(--color-accent);
+}
+
+/* 3. Global Components Overrides */
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-white);
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(176, 137, 104, 0.2);
+}
+
+.btn-outline-primary {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+    border-color: var(--color-accent);
+}
+
+/* Cards (Product & General) */
+.card {
+    background-color: var(--color-white);
+    border: none;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.product-card img {
+    height: 280px;
+    /* Adjusted height */
+    object-fit: cover;
+    width: 100%;
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.card-text {
+    font-size: 14px;
+}
+
+.product-badges {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.badge-new {
+    background-color: var(--color-text-primary);
+    color: var(--color-white);
+    padding: 4px 8px;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.badge-sale {
+    background-color: #D9534F;
+    color: var(--color-white);
+    padding: 4px 8px;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+/* Form Elements */
+.form-control {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-light-gray);
+    padding: 10px 14px;
+    font-size: 14px;
+    border-radius: 4px;
+}
+
+.form-control:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 2px rgba(176, 137, 104, 0.1);
+}
+
+/* Navbar (Sticky) */
+.navbar {
+    background-color: var(--color-white);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    padding: 0.8rem 0;
+}
+
+.navbar-brand {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 13px !important;
+    padding: 0.5rem 1rem !important;
+}
+
+/* Footer structure */
+footer {
+    background-color: var(--color-text-primary);
+    color: var(--color-white) !important;
+    padding: 50px 0 20px;
+    font-size: 14px;
+}
+
+footer h5,
+footer h6,
+footer p,
+footer span,
+footer li,
+footer div {
+    color: var(--color-white) !important;
+}
+
+footer .text-muted {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+footer a {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: var(--color-accent) !important;
+}
+
+footer .form-control {
+    color: var(--color-white) !important;
+}
+
+footer .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Utility Classes */
+.text-accent {
+    color: var(--color-accent) !important;
+}
+
+.bg-accent {
+    background-color: var(--color-accent) !important;
+}
+
+.font-heading {
+    font-family: var(--font-heading) !important;
+}

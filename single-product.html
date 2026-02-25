@@ -1,0 +1,337 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visio Pro - VIORA</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="user/css/global.css">
+    <link rel="stylesheet" href="user/css/single-product.css">
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top bg-white border-bottom py-3">
+        <div class="container-fluid px-4 px-lg-5">
+            <a class="navbar-brand font-heading fw-bold fs-3 text-dark" style="letter-spacing: 2px;" href="home.html">VIORA</a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <i class="fa-solid fa-bars fs-4"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3">
+                    <li class="nav-item"><a class="nav-link " href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="product.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link " href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link " href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex gap-4 align-items-center justify-content-center mt-3 mt-lg-0">
+                    <a href="#" class="text-dark text-decoration-none"><i class="fa-solid fa-magnifying-glass fs-5"></i></a>
+                    <div class="dropdown">
+                        <a href="#" class="text-dark dropdown-toggle text-decoration-none" role="button" data-bs-toggle="dropdown">
+                            <i class="fa-regular fa-user fs-5"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2">
+                            <li><a class="dropdown-item" href="login.html">Login</a></li>
+                            <li><a class="dropdown-item" href="signup.html">Register</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="account.html">My Account</a></li>
+                            <li><a class="dropdown-item text-danger" href="login.html">Logout</a></li>
+                        </ul>
+                    </div>
+                    <a href="wishlist.html" class="text-dark text-decoration-none"><i class="fa-regular fa-heart fs-5"></i></a>
+                    <a href="cart.html" class="text-dark text-decoration-none position-relative">
+                        <i class="fa-solid fa-bag-shopping fs-5"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle bg-accent text-white d-flex justify-content-center align-items-center" 
+                              style="width: 16px; height: 16px; font-size: 0.6rem; padding: 0;">2</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <section class="container my-5">
+        <div class="row gx-lg-5">
+
+            <!-- Left: Image Gallery (Thumbnails + Main Image) -->
+            <div class="col-md-6 mb-4 mb-md-0 d-flex flex-column flex-md-row gap-4 align-items-start">
+
+                <!-- Desktop Vertical Thumbnails -->
+                <div class="vertical-thumbs d-none d-md-flex flex-column gap-3" style="width: 80px; flex-shrink: 0;">
+                    <div class="gallery-thumb active" onclick="changeImage(this, 'images/frontimg.jpg')">
+                        <img src="images/frontimg.jpg" alt="Thumb">
+                    </div>
+                    <div class="gallery-thumb" onclick="changeImage(this, 'images/frontimg.jpg')">
+                        <img src="images/frontimg.jpg" alt="Thumb">
+                    </div>
+                    <div class="gallery-thumb" onclick="changeImage(this, 'images/frontimg.jpg')">
+                        <img src="images/frontimg.jpg" alt="Thumb">
+                    </div>
+                    <div class="gallery-thumb" onclick="changeImage(this, 'images/frontimg.jpg')">
+                        <img src="images/frontimg.jpg" alt="Thumb">
+                    </div>
+                </div>
+
+                <!-- Main Image Container -->
+                <div
+                    class="product-gallery-main w-100 flex-grow-1 p-0 rounded-4 d-flex flex-column align-items-center justify-content-center border-0">
+
+                    <!-- Mobile Horizontal Thumbnails -->
+                    <div class="d-flex w-100 d-md-none gap-2 mb-3 overflow-auto">
+                        <div class="gallery-thumb active flex-shrink-0" style="width: 60px; height: 60px;"
+                            onclick="changeImage(this, 'images/frontimg.jpg')">
+                            <img src="images/frontimg.jpg" alt="Thumb">
+                        </div>
+                        <div class="gallery-thumb flex-shrink-0" style="width: 60px; height: 60px;"
+                            onclick="changeImage(this, 'images/frontimg.jpg')">
+                            <img src="images/frontimg.jpg" alt="Thumb">
+                        </div>
+                        <div class="gallery-thumb flex-shrink-0" style="width: 60px; height: 60px;"
+                            onclick="changeImage(this, 'images/frontimg.jpg')">
+                            <img src="images/frontimg.jpg" alt="Thumb">
+                        </div>
+                    </div>
+
+                    <img id="mainImage" src="images/frontimg.jpg" alt="Product Image"
+                        style="max-width: 90%; max-height: 500px; object-fit: contain;">
+                </div>
+            </div>
+
+            <!-- Right: Product Details -->
+            <div class="col-md-5 pt-md-4">
+                <h2 class="font-heading fw-bold mb-3" style="color: #1a1a1a;">Vincent Chase Polarized</h2>
+
+                <div class="d-flex align-items-center gap-2 mb-4">
+                    <div class="text-warning small" style="font-size: 0.85rem;">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <span class="text-muted small" style="font-size: 0.85rem;">(150 Reviews) <span class="mx-2">|</span>
+                        <span class="text-success fw-medium">In Stock</span></span>
+                </div>
+
+                <p class="fs-4 mb-4" style="color: #111; font-weight: 500;">$1160.00</p>
+                <h6 class="fw-bold mb-3 small" style="color: #333;">Brown Full Rim Aviator</h6>
+                <p class="text-muted small mb-4 lh-lg" style="font-size: 0.85rem;">
+                    Dark Brown Full Rim Aviator Vincent Chase VC Sun<br>Metal VC S13835 Sunglasses - 147043
+                </p>
+
+                <hr class="text-muted mb-4 opacity-25">
+
+                <!-- Size Selector -->
+                <div class="d-flex align-items-center gap-3 mb-4 mt-2">
+                    <span class="fw-bold text-dark" style="font-size: 0.95rem;">Size:</span>
+                    <button class="btn btn-dark size-btn rounded px-3 py-1 fw-bold border-0"
+                        style="background-color: #1a1a1a;">M</button>
+                    <button class="btn btn-light text-muted size-btn rounded px-3 py-1 fw-bold border-0"
+                        style="background-color: #f1f5f9; color: #64748b !important;">S</button>
+                    <button class="btn btn-light text-muted size-btn rounded px-3 py-1 fw-bold border-0"
+                        style="background-color: #f1f5f9; color: #64748b !important;">L</button>
+                </div>
+
+                <!-- Action Row -->
+                <div class="d-flex align-items-center gap-3 mb-4 mt-2">
+                    <div class="quantity-control rounded border d-flex align-items-center justify-content-between p-1 bg-white"
+                        style="width: 110px; border-color: #e2e8f0 !important;">
+                        <button onclick="decrementQty()" class="px-2 pb-1 text-muted fs-5 bg-transparent border-0"><i
+                                class="fa-solid fa-minus" style="font-size: 0.7rem;"></i></button>
+                        <input type="text" value="2" id="qtyInput"
+                            class="border-0 text-center fw-bold w-100 bg-transparent text-dark"
+                            style="font-size: 0.95rem;" readonly>
+                        <button onclick="incrementQty()" class="px-2 pb-1 text-white rounded border-0"
+                            style="background-color: #1a1a1a;"><i class="fa-solid fa-plus"
+                                style="font-size: 0.7rem;"></i></button>
+                    </div>
+                    <a href="checkout.html"
+                        class="btn text-white px-md-5 px-4 shadow-sm fw-medium rounded-pill text-nowrap"
+                        style="background-color: #1a1a1a; padding-top: 0.6rem; padding-bottom: 0.6rem;">Buy Now</a>
+                    <button class="btn btn-light rounded bg-white px-3 py-2 border shadow-sm"
+                        style="border-color: #e2e8f0 !important;"><i
+                            class="fa-regular fa-heart text-muted"></i></button>
+                </div>
+
+                <!-- Delivery Info Cards -->
+                <div class="mt-4">
+                    <div class="border rounded-top p-3 d-flex align-items-center gap-3 border-bottom-0 bg-white shadow-sm"
+                        style="margin-bottom: -1px; z-index: 1; position: relative;">
+                        <i class="fa-solid fa-truck-fast fs-4 text-dark"></i>
+                        <div>
+                            <h6 class="mb-1 fw-bold small">Free Delivery</h6>
+                            <a href="#" class="text-muted small text-decoration-underline"
+                                style="font-size: 0.75rem;">Enter your postal code for Delivery Availability</a>
+                        </div>
+                    </div>
+                    <div class="border rounded-bottom p-3 d-flex align-items-center gap-3 bg-white shadow-sm">
+                        <i class="fa-solid fa-rotate fs-4 text-dark"></i>
+                        <div>
+                            <h6 class="mb-1 fw-bold small">Return Delivery</h6>
+                            <span class="text-muted small" style="font-size: 0.75rem;">Free 30 Days Delivery Returns. <a
+                                    href="#" class="text-dark text-decoration-underline">Details</a></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Product Tabs -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="product-tabs">
+                    <ul class="nav nav-tabs" id="myTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="desc-tab" data-bs-toggle="tab" data-bs-target="#desc"
+                                type="button" role="tab">Description</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="info-tab" data-bs-toggle="tab" data-bs-target="#info"
+                                type="button" role="tab">Additional Info</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews"
+                                type="button" role="tab">Reviews (12)</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content py-4" id="myTabContent">
+                        <div class="tab-pane fade show active" id="desc" role="tabpanel">
+                            <p>Crafted with precision, the Visio Pro sunglasses offer a seamless blend of modern
+                                aesthetics and timeless design. The lightweight frame ensures comfortable wear
+                                throughout the day, while the polarized lenses provide 100% UV protection.</p>
+                        </div>
+                        <div class="tab-pane fade" id="info" role="tabpanel">
+                            <table class="table table-bordered w-50">
+                                <tbody>
+                                    <tr>
+                                        <th class="bg-light">Frame Material</th>
+                                        <td>Acetate</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="bg-light">Lens Width</th>
+                                        <td>54mm</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="bg-light">Bridge Width</th>
+                                        <td>18mm</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="tab-pane fade" id="reviews" role="tabpanel">
+                            <div class="mb-3 border-bottom pb-3">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="mb-0">John Doe</h6>
+                                    <span class="text-muted small">2 days ago</span>
+                                </div>
+                                <div class="text-warning small mb-1">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                        class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="small text-muted mb-0">Great quality and fit perfectly!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <div class="mt-5">
+            <h3 class="font-heading mb-4">You May Also Like</h3>
+            <div class="row g-4">
+                <div class="col-6 col-md-3">
+                    <div class="card product-card h-100">
+                        <div class="position-relative">
+                            <img src="images/frontimg.jpg" class="card-img-top" alt="Product">
+                            <button class="btn btn-light rounded-circle position-absolute top-0 end-0 m-2"><i
+                                    class="fa-regular fa-heart"></i></button>
+                        </div>
+                        <div class="card-body text-center">
+                            <h5 class="card-title fs-6">Classic Wayfarer</h5>
+                            <p class="card-text fw-bold">₹129.00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="card product-card h-100">
+                        <div class="position-relative">
+                            <img src="images/frontimg.jpg" class="card-img-top" alt="Product">
+                            <button class="btn btn-light rounded-circle position-absolute top-0 end-0 m-2"><i
+                                    class="fa-regular fa-heart"></i></button>
+                        </div>
+                        <div class="card-body text-center">
+                            <h5 class="card-title fs-6">Aviator Lux</h5>
+                            <p class="card-text fw-bold">₹159.00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="card product-card h-100">
+                        <div class="position-relative">
+                            <img src="images/frontimg.jpg" class="card-img-top" alt="Product">
+                            <button class="btn btn-light rounded-circle position-absolute top-0 end-0 m-2"><i
+                                    class="fa-regular fa-heart"></i></button>
+                        </div>
+                        <div class="card-body text-center">
+                            <h5 class="card-title fs-6">Round Metal</h5>
+                            <p class="card-text fw-bold">₹139.00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="card product-card h-100">
+                        <div class="position-relative">
+                            <img src="images/frontimg.jpg" class="card-img-top" alt="Product">
+                            <button class="btn btn-light rounded-circle position-absolute top-0 end-0 m-2"><i
+                                    class="fa-regular fa-heart"></i></button>
+                        </div>
+                        <div class="card-body text-center">
+                            <h5 class="card-title fs-6">Clubmaster</h5>
+                            <p class="card-text fw-bold">₹149.00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="mb-3">VIORA</h5>
+                    <p class="text-muted small">Premium eyewear designed for those who appreciate luxury and style.
+                        Discover the perfect frame for your face.</p>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h5>Shop</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="product.html">Sunglasses</a></li>
+                    </ul>
+                </div>
+                <!-- Simplified footer for this page, full one on home -->
+            </div>
+            <div class="border-top border-secondary mt-5 pt-3 text-center small text-muted">
+                <p>&copy; 2026 VIORA. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="user/js/main.js"></script>
+    <script src="user/js/single-product.js"></script>
+</body>
+
+</html>

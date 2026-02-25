@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIORA | Luxury Eyewear</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="user/css/global.css">
+    <link rel="stylesheet" href="user/css/home.css">
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top bg-white border-bottom py-3">
+        <div class="container-fluid px-4 px-lg-5">
+            <a class="navbar-brand font-heading fw-bold fs-3 text-dark" style="letter-spacing: 2px;"
+                href="home.html">VIORA</a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarContent">
+                <i class="fa-solid fa-bars fs-4"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3">
+                    <li class="nav-item"><a class="nav-link active" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link " href="product.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link " href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link " href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex gap-4 align-items-center justify-content-center mt-3 mt-lg-0">
+                    <a href="#" class="text-dark text-decoration-none"><i
+                            class="fa-solid fa-magnifying-glass fs-5"></i></a>
+                    <div class="dropdown">
+                        <a href="#" class="text-dark dropdown-toggle text-decoration-none" role="button"
+                            data-bs-toggle="dropdown">
+                            <i class="fa-regular fa-user fs-5"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2">
+                            <li><a class="dropdown-item" href="login.html">Login</a></li>
+                            <li><a class="dropdown-item" href="signup.html">Register</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="account.html">My Account</a></li>
+                            <li><a class="dropdown-item text-danger" href="login.html">Logout</a></li>
+                        </ul>
+                    </div>
+                    <a href="wishlist.html" class="text-dark text-decoration-none"><i
+                            class="fa-regular fa-heart fs-5"></i></a>
+                    <a href="cart.html" class="text-dark text-decoration-none position-relative">
+                        <i class="fa-solid fa-bag-shopping fs-5"></i>
+                        <span
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-circle bg-accent text-white d-flex justify-content-center align-items-center"
+                            style="width: 16px; height: 16px; font-size: 0.6rem; padding: 0;">2</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="container my-4 overflow-hidden rounded-4" style="height: 600px;">
+        <img src="images/bnr.png" alt="Luxury Vision Collection" class="w-100 h-100 object-fit-cover"
+            style="object-position: top center;">
+    </section>
+
+    <!-- Promotional Categories -->
+    <section class="container my-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card bg-dark text-white border-0 card-hover-zoom category-card-medium"
+                    style="background-image: url('images/login (2).png');">
+                    <div class="category-card-content">
+                        <h3 class="card-title fw-normal mb-0">Sunglasses</h3>
+                        <a href="product.html?cat=sunglasses" class="btn btn-sm btn-light rounded-circle arrow-btn"><i
+                                class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-dark text-white border-0 card-hover-zoom category-card-medium"
+                    style="background-image: url('images/login (2).png');">
+                    <div class="category-card-content">
+                        <h3 class="card-title fw-normal mb-0">Eyeglasses</h3>
+                        <a href="product.html?cat=eyeglasses" class="btn btn-sm btn-light rounded-circle arrow-btn"><i
+                                class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-dark text-white border-0 card-hover-zoom category-card-medium"
+                    style="background-image: url('images/login (2).png');">
+                    <div class="category-card-content">
+                        <h3 class="card-title fw-normal text-white mb-0">Bluelight Glasses</h3>
+                        <a href="product.html?cat=lenses" class="btn btn-sm btn-dark rounded-circle arrow-btn"><i
+                                class="fa-solid fa-arrow-right text-white"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section class="container my-5">
+        <h2 class="section-title text-center mb-5">Exclusive Offers</h2>
+
+        <div class="row g-4">
+            <!-- Offer Card 1 -->
+            <div class="col-md-12">
+                <div class="card border-0 bg-dark text-white overflow-hidden">
+                    <div class="row g-0 align-items-center">
+                        <div class="col-md-6">
+                            <img src="https://placehold.co/800x400/B08968/FFF?text=Summer+Sale" class="img-fluid w-100"
+                                style="object-fit: cover; height: 300px;">
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card-body p-5 text-center text-md-start">
+                                <span class="badge bg-warning text-dark mb-2">Limited Time</span>
+                                <h3 class="display-6 font-heading mb-3">Summer Sale</h3>
+                                <p class="lead mb-4">Get up to 50% off on selected sunglasses. Valid until June 30th.
+                                </p>
+                                <a href="product.html?sale=summer" class="btn btn-light px-4">Shop Sale</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Offer Card 2 -->
+            <div class="col-md-6">
+                <div class="card border-0 bg-light">
+                    <div class="card-body p-5 text-center">
+                        <h4 class="font-heading mb-2">First Purchase</h4>
+                        <p class="text-muted">Enjoy 15% off your first order.</p>
+                        <div class="d-inline-block border border-dashed border-dark p-2 px-4 mb-3 fw-bold bg-white">
+                            WELCOME15</div>
+                        <p class="small text-muted mb-0">Use code at checkout</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Offer Card 3 -->
+            <div class="col-md-6">
+                <div class="card border-0 bg-light">
+                    <div class="card-body p-5 text-center">
+                        <h4 class="font-heading mb-2">Buy 2 Get 1 Free</h4>
+                        <p class="text-muted">On all accessories and cleaning kits.</p>
+                        <div class="d-inline-block border border-dashed border-dark p-2 px-4 mb-3 fw-bold bg-white">
+                            ACCESSORY3</div>
+                        <p class="small text-muted mb-0">Add 3 items to cart</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="container-fluid bg-white py-5">
+        <div class="container">
+            <div class="row text-center align-items-center grayscale-logos">
+                <div class="col-6 col-md-2 mb-3"><img src="https://placehold.co/150x50/FFF/333?text=GUCCI" alt="Brand"
+                        class="img-fluid"></div>
+                <div class="col-6 col-md-2 mb-3"><img src="https://placehold.co/150x50/FFF/333?text=PRADA" alt="Brand"
+                        class="img-fluid"></div>
+                <div class="col-6 col-md-2 mb-3"><img src="https://placehold.co/150x50/FFF/333?text=RAYBAN" alt="Brand"
+                        class="img-fluid"></div>
+                <div class="col-6 col-md-2 mb-3"><img src="https://placehold.co/150x50/FFF/333?text=TOM+FORD"
+                        alt="Brand" class="img-fluid"></div>
+                <div class="col-6 col-md-2 mb-3"><img src="https://placehold.co/150x50/FFF/333?text=OAKLEY" alt="Brand"
+                        class="img-fluid"></div>
+                <div class="col-6 col-md-2 mb-3"><img src="https://placehold.co/150x50/FFF/333?text=VERSACE" alt="Brand"
+                        class="img-fluid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="container my-5 py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 text-center">
+                <h2 class="section-title mb-3">Join Our Newsletter</h2>
+                <p class="text-muted mb-4">Subscribe to get notified about product launches, special offers and news.
+                </p>
+                <form class="d-flex gap-2 justify-content-center">
+                    <input type="email" class="form-control w-50" placeholder="Enter your email">
+                    <button class="btn btn-primary" type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="mb-3">VIORA</h5>
+                    <p class="text-muted small">Premium eyewear designed for those who appreciate luxury and style.
+                        Discover the perfect frame for your face.</p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h5>Shop</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="product.html?cat=sunglasses">Sunglasses</a></li>
+                        <li><a href="product.html?cat=eyeglasses">Eyeglasses</a></li>
+                        <li><a href="product.html?cat=new">New Arrivals</a></li>
+                        <li><a href="offers.html">Sale</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-2">
+                    <h5>Help</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="payment-option.html">Payment Options</a></li>
+                        <li><a href="my-returns.html">Returns</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact</h5>
+                    <ul class="list-unstyled text-muted small">
+                        <li><i class="fa-solid fa-location-dot me-2"></i> 123 Fashion Ave, New York, NY</li>
+                        <li><i class="fa-solid fa-phone me-2"></i> +1 234 567 890</li>
+                        <li><i class="fa-solid fa-envelope me-2"></i> support@viora.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-5 pt-3 text-center small text-muted">
+                <p>&copy; 2026 VIORA. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="user/js/main.js"></script>
+    <script src="user/js/home.js"></script>
+</body>
+
+</html>

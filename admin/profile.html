@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Admin Profile | VIORA Admin</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <!-- Custom CSS -->
+    <link href="css/global.css" rel="stylesheet" />
+    <style>
+        .profile-card-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .social-link-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f8f9fa;
+            color: #555;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .social-link-icon:hover {
+            background: var(--admin-accent);
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h4 class="fw-bold text-success mb-0">VIORA</h4>
+        </div>
+        <div class="sidebar-content">
+            <div class="nav-section-title">MAIN MENU</div>
+            <nav class="nav flex-column mb-4">
+                <a class="nav-link" href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+                <a class="nav-link" href="order-management.html"><i class="fa-solid fa-cart-shopping"></i> Order
+                    Management</a>
+                <a class="nav-link" href="customers.html"><i class="fa-solid fa-users"></i> Customers</a>
+                <a class="nav-link" href="coupon.html"><i class="fa-solid fa-ticket"></i> Coupon Code</a>
+                <a class="nav-link" href="offers.html"><i class="fa-solid fa-tags"></i> Offers</a>
+                <a class="nav-link" href="categories.html"><i class="fa-solid fa-layer-group"></i> Categories</a>
+                <a class="nav-link" href="transaction.html"><i class="fa-solid fa-credit-card"></i> Transaction</a>
+                <a class="nav-link" href="add-brand.html"><i class="fa-regular fa-star"></i> Brand</a>
+            </nav>
+            <div class="nav-section-title">PRODUCT</div>
+            <nav class="nav flex-column mb-4">
+                <a class="nav-link" href="add-product.html"><i class="fa-solid fa-circle-plus"></i> Add Products</a>
+
+                <a class="nav-link" href="all-products.html"><i class="fa-solid fa-box"></i> Product List</a>
+                <a class="nav-link" href="product-reviews.html"><i class="fa-regular fa-comment-dots"></i> Product
+                    Reviews</a>
+            </nav>
+            <div class="nav-section-title">ADMIN</div>
+            <nav class="nav flex-column mb-4">
+                <a class="nav-link" href="admin-role.html"><i class="fa-regular fa-circle-user"></i> Admin role</a>
+                <a class="nav-link" href="control-authority.html"><i class="fa-solid fa-gear"></i> Control Authority</a>
+            </nav>
+        </div>
+        <div class="sidebar-footer">
+            <div class="d-flex align-items-center gap-3">
+                <div class="dropdown w-100">
+                    <a class="d-flex align-items-center gap-3 text-decoration-none text-dark" data-bs-toggle="dropdown"
+                        href="#">
+                        <img alt="User" class="rounded-circle object-fit-cover thumb-sm" src="../images/frontimg.jpg" />
+                        <div class="flex-grow-1 text-truncate">
+                            <h6 class="mb-0 small fw-bold">Admin User</h6>
+                            <p class="mb-0 small text-muted" style="font-size: 10px;">admin@viora.com</p>
+                        </div>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-up shadow border-0">
+                        <li><a class="dropdown-item small" href="profile.html"><i class="fa-regular fa-user me-2"></i>
+                                Profile</a></li>
+                        <li><a class="dropdown-item small" href="login.html"><i
+                                    class="fa-solid fa-arrow-right-from-bracket me-2"></i> Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-3">
+                <a class="btn btn-sm btn-outline-success w-100" href="../home.html"><i
+                        class="fa-solid fa-store me-2"></i> Your Shop</a>
+            </div>
+        </div>
+    </div>
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4 header-top">
+            <h2 class="h5 fw-bold mb-0 page-title-dynamic">Profile</h2>
+            <div class="d-flex align-items-center gap-3">
+                <!-- Search -->
+                <div class="position-relative d-none d-md-block">
+                    <input class="form-control form-control-sm rounded-pill ps-4 bg-light border-0"
+                        placeholder="Search data, users, or reports" style="width: 260px;" type="text" />
+                    <i class="fa-solid fa-search position-absolute text-muted small" style="left: 12px; top: 9px;"></i>
+                </div>
+                <!-- Message Icon with Badge -->
+                <a class="text-secondary position-relative text-decoration-none ms-2" href="messages.html">
+                    <i class="fa-regular fa-comment-dots fs-5"></i>
+                    <span
+                        class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"
+                        style="width: 12px; height: 12px; margin-top: 1px; margin-left: -5px;">
+                        <span class="visually-hidden">New messages</span>
+                    </span>
+                </a>
+                <!-- Bell Icon -->
+                <a class="text-secondary text-decoration-none" href="#">
+                    <i class="fa-regular fa-bell fs-5"></i>
+                </a>
+                <!-- Profile Avatar Only -->
+                <div class="dropdown ms-2">
+                    <a class="d-block text-decoration-none" data-bs-toggle="dropdown" href="#">
+                        <img alt="User" class="rounded-circle object-fit-cover shadow-sm border border-2 border-white"
+                            src="../images/frontimg.jpg" style="width: 32px; height: 32px;" />
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                        <li><a class="dropdown-item small" href="profile.html"><i class="fa-regular fa-user me-2"></i>
+                                Profile</a></li>
+                        <li>
+                            <hr class="dropdown-divider" />
+                        </li>
+                        <li><a class="dropdown-item small text-danger" href="login.html"><i
+                                    class="fa-solid fa-arrow-right-from-bracket me-2"></i> Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4">
+            <!-- Left Column -->
+            <div class="col-lg-4">
+                <!-- Profile Card -->
+                <div class="card border-0 shadow-sm mb-4 text-center p-4">
+                    <div class="mb-3 position-relative d-inline-block">
+                        <img alt="Profile" class="profile-card-img" src="../images/frontimg.jpg" />
+                    </div>
+                    <h5 class="fw-bold mb-1">Wade Warren</h5>
+                    <p class="text-muted small mb-3">wade.warren@example.com <i class="fa-regular fa-copy ms-1"
+                            style="cursor: pointer;"></i></p>
+                    <p class="small text-muted mb-2">Linked with Social media</p>
+                    <div class="d-flex justify-content-center gap-2 mb-3">
+                        <a class="social-link-icon" href="#"><i class="fa-brands fa-google text-danger"></i></a>
+                        <a class="social-link-icon" href="#"><i class="fa-brands fa-facebook-f text-primary"></i></a>
+                        <a class="social-link-icon" href="#"><i class="fa-brands fa-linkedin-in text-info"></i></a>
+                        <a class="social-link-icon" href="#"><i class="fa-brands fa-twitter text-dark"></i></a>
+                    </div>
+                    <button class="btn btn-outline-secondary btn-sm rounded-pill px-4"><i
+                            class="fa-solid fa-plus me-1"></i> Social media</button>
+                </div>
+                <!-- Change Password -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="fw-bold mb-0">Change Password</h6>
+                            <a class="small text-decoration-none" href="#">Need help? <i
+                                    class="fa-regular fa-circle-question"></i></a>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small text-muted">Current Password</label>
+                            <div class="position-relative">
+                                <input class="form-control" placeholder="Enter password" type="password" />
+                                <i class="fa-regular fa-eye-slash position-absolute text-muted"
+                                    style="right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer;"></i>
+                            </div>
+                            <a class="small text-decoration-none d-block mt-1" href="#">Forgot Current Password? Click
+                                here</a>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small text-muted">New Password</label>
+                            <div class="position-relative">
+                                <input class="form-control" placeholder="Enter password" type="password" />
+                                <i class="fa-regular fa-eye-slash position-absolute text-muted"
+                                    style="right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer;"></i>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small text-muted">Re-enter Password</label>
+                            <div class="position-relative">
+                                <input class="form-control" placeholder="Enter password" type="password" />
+                                <i class="fa-regular fa-eye-slash position-absolute text-muted"
+                                    style="right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer;"></i>
+                            </div>
+                        </div>
+                        <button class="btn btn-success w-100 text-white">Save Change</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Column -->
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+
+                        <!-- Header -->
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold mb-0">Personal Information</h5>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <img alt="Avatar" class="rounded-circle object-fit-cover" src="../images/frontimg.jpg"
+                                style="width: 60px; height: 60px;" />
+                            <div>
+                                <button class="btn btn-success btn-sm me-2">Upload New</button>
+                                <button class="btn btn-light btn-sm">Delete</button>
+                            </div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">First Name</label>
+                                <input class="form-control fw-bold" type="text" value="Wade" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Last Name</label>
+                                <input class="form-control fw-bold" type="text" value="Warren" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Password</label>
+                                <div class="position-relative">
+                                    <input class="form-control" readonly="" type="password" value="password123" />
+                                    <i class="fa-regular fa-eye-slash position-absolute text-muted"
+                                        style="right: 12px; top: 50%; transform: translateY(-50%);"></i>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Phone Number</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white"><i
+                                            class="fa-solid fa-flag-usa text-danger"></i></span>
+                                    <input class="form-control fw-bold" type="text" value="(406) 555-0120" />
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">E-mail</label>
+                                <input class="form-control fw-bold" type="email" value="wade.warren@example.com" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Date of Birth</label>
+                                <div class="position-relative">
+                                    <input class="form-control fw-bold" type="text" value="12- January- 1999" />
+                                    <i class="fa-regular fa-calendar position-absolute text-muted"
+                                        style="right: 12px; top: 50%; transform: translateY(-50%);"></i>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small text-muted">Location</label>
+                                <input class="form-control fw-bold" type="text"
+                                    value="2972 Westheimer Rd. Santa Ana, Illinois 85486" />
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small text-muted">Credit Card</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white"><i
+                                            class="fa-brands fa-cc-mastercard text-danger"></i></span>
+                                    <input class="form-control fw-bold" type="text" value="843-4359-4444" />
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small text-muted">Biography</label>
+                                <textarea class="form-control" placeholder="Enter a biography about you"
+                                    rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Toggle Button for Mobile -->
+    <button class="sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

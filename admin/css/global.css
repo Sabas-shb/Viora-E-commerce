@@ -1,0 +1,298 @@
+/* Viora Admin Global Styles - Dealport Refine */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --admin-bg: #F6F3EE;
+    --admin-sidebar-bg: #FFFFFF;
+    --admin-text: #1C1C1C;
+    --admin-accent: #B08968;
+    /* Viora Accent */
+    --admin-border: #E5E5E5;
+    --admin-card-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+body {
+    background-color: var(--admin-bg);
+    color: var(--admin-text);
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    /* Base size */
+    line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+h2 {
+    font-size: 22px;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+h4 {
+    font-size: 16px;
+}
+
+h5 {
+    font-size: 15px;
+}
+
+h6 {
+    font-size: 14px;
+}
+
+p {
+    font-size: 14px;
+    margin-bottom: 1rem;
+}
+
+small,
+.small {
+    font-size: 12px;
+}
+
+/* Admin Sidebar */
+.sidebar {
+    background-color: var(--admin-sidebar-bg);
+    height: 100vh;
+    border-right: 1px solid var(--admin-border);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    /* Reduced width slightly */
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+}
+
+.sidebar-header {
+    padding: 20px;
+}
+
+.sidebar-header h4 {
+    font-size: 20px;
+}
+
+.sidebar-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 0 16px;
+}
+
+.nav-section-title {
+    font-size: 11px;
+    color: #999;
+    margin: 16px 12px 8px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sidebar .nav-link {
+    color: #666;
+    font-weight: 500;
+    padding: 10px 14px;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    font-size: 14px;
+}
+
+.sidebar .nav-link i {
+    width: 18px;
+    text-align: center;
+    font-size: 14px;
+    color: #888;
+}
+
+.sidebar .nav-link:hover {
+    background-color: rgba(176, 137, 104, 0.1);
+    color: var(--admin-accent);
+}
+
+.sidebar .nav-link:hover i {
+    color: var(--admin-accent);
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--admin-accent);
+    color: white;
+    box-shadow: 0 4px 12px rgba(176, 137, 104, 0.25);
+}
+
+.sidebar .nav-link.active i {
+    color: white;
+}
+
+.sidebar-footer {
+    border-top: 1px solid var(--admin-border);
+    padding: 16px;
+    background: #fff;
+}
+
+/* Main Content Area */
+.main-content {
+    margin-left: 240px;
+    padding: 24px;
+}
+
+/* Dashboard Cards (Dealport Style) */
+.dashboard-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--admin-border);
+    box-shadow: var(--admin-card-shadow);
+    transition: transform 0.2s;
+}
+
+/* Stats Card Typography Override */
+.dashboard-card h3 {
+    font-size: 24px;
+}
+
+.small-btn {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+}
+
+.sm-icon {
+    font-size: 10px;
+}
+
+.sm-dot {
+    font-size: 6px;
+    vertical-align: middle;
+    margin-right: 4px;
+}
+
+/* Tables in Cards */
+.table th,
+.table td {
+    font-size: 13px;
+    padding: 10px 12px;
+    vertical-align: middle;
+}
+
+.table-borderless th {
+    font-weight: 500;
+    color: #888;
+    background-color: transparent;
+}
+
+.ui-rounded {
+    border-radius: 8px !important;
+}
+
+/* Form Controls */
+.form-control,
+.form-select {
+    font-size: 14px;
+    padding: 8px 12px;
+}
+
+.btn {
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+}
+
+.btn-sm {
+    font-size: 12px;
+    padding: 5px 10px;
+}
+
+/* Mobile Toggle */
+.sidebar-toggle {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .sidebar-toggle {
+        display: block;
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1001;
+        background: var(--admin-accent);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 44px;
+        height: 44px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+    }
+}
+
+/* Image Utilities for Admin Panel */
+.object-fit-cover {
+    object-fit: cover !important;
+}
+
+.thumb-xs {
+    width: 30px;
+    height: 30px;
+}
+
+.thumb-sm {
+    width: 40px;
+    height: 40px;
+}
+
+.thumb-md {
+    width: 50px;
+    height: 50px;
+}
+
+.thumb-lg {
+    width: 60px;
+    height: 60px;
+}
+
+.thumb-xl {
+    width: 100px;
+    height: 100px;
+}
+
+.rounded-circle.object-fit-cover {
+    object-fit: cover;
+}

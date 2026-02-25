@@ -1,0 +1,104 @@
+/* User Account Pages Styles */
+
+.account-sidebar {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.account-nav .nav-link {
+    color: var(--color-text-primary);
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+}
+
+.account-nav .nav-link:hover,
+.account-nav .nav-link.active {
+    background-color: var(--color-accent);
+    color: white;
+}
+
+.account-card {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 25px;
+    height: 100%;
+    transition: transform 0.2s;
+}
+
+.account-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.order-status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-delivered {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+.status-processing {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.status-cancelled {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+/* User Profile Avatar Top */
+.profile-avatar-light-container {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 15px;
+}
+
+.profile-avatar-light {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid #EAEAEA;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: #555;
+    background-color: #F8F9FA;
+}
+
+.camera-icon-badge-light {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 28px;
+    height: 28px;
+    background-color: #FFFFFF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #EAEAEA;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.camera-icon-badge-light:hover {
+    background-color: #F8F9FA;
+}

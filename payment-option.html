@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Options | VIORA</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="user/css/global.css">
+    <link rel="stylesheet" href="user/css/account.css">
+    <link rel="stylesheet" href="user/css/cart.css">
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top bg-white border-bottom py-3">
+        <div class="container-fluid px-4 px-lg-5">
+            <a class="navbar-brand font-heading fw-bold fs-3 text-dark" style="letter-spacing: 2px;" href="home.html">VIORA</a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <i class="fa-solid fa-bars fs-4"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3">
+                    <li class="nav-item"><a class="nav-link " href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link " href="product.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link " href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link " href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex gap-4 align-items-center justify-content-center mt-3 mt-lg-0">
+                    <a href="#" class="text-dark text-decoration-none"><i class="fa-solid fa-magnifying-glass fs-5"></i></a>
+                    <div class="dropdown">
+                        <a href="#" class="text-dark dropdown-toggle text-decoration-none" role="button" data-bs-toggle="dropdown">
+                            <i class="fa-regular fa-user fs-5"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2">
+                            <li><a class="dropdown-item" href="login.html">Login</a></li>
+                            <li><a class="dropdown-item" href="signup.html">Register</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="account.html">My Account</a></li>
+                            <li><a class="dropdown-item text-danger" href="login.html">Logout</a></li>
+                        </ul>
+                    </div>
+                    <a href="wishlist.html" class="text-dark text-decoration-none"><i class="fa-regular fa-heart fs-5"></i></a>
+                    <a href="cart.html" class="text-dark text-decoration-none position-relative">
+                        <i class="fa-solid fa-bag-shopping fs-5"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle bg-accent text-white d-flex justify-content-center align-items-center" 
+                              style="width: 16px; height: 16px; font-size: 0.6rem; padding: 0;">2</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <section class="container my-5">
+        <h2 class="font-heading mb-4">My Account</h2>
+
+        <div class="row g-4">
+            <!-- Sidebar -->
+            <div class="col-lg-3">
+                <div class="account-sidebar">
+                    <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom">
+                        <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center text-white"
+                            style="width: 50px; height: 50px;">
+                            <i class="fa-solid fa-user fs-4"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0">John Doe</h6>
+                            <p class="text-muted small mb-0">john@example.com</p>
+                        </div>
+                    </div>
+
+                    <nav class="nav flex-column account-nav">
+                        <a class="nav-link" href="account.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+                        <a class="nav-link" href="my-orders.html"><i class="fa-solid fa-box-open"></i> My Orders</a>
+                        <a class="nav-link" href="my-returns.html"><i class="fa-solid fa-rotate-left"></i> Returns</a>
+                        <a class="nav-link" href="wishlist.html"><i class="fa-regular fa-heart"></i> Wishlist</a>
+                        <a class="nav-link active" href="payment-option.html"><i class="fa-solid fa-credit-card"></i>
+                            Payment Options</a>
+                        <a class="nav-link text-danger mt-3" href="login.html"><i
+                                class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="col-lg-9">
+                <div class="card border-0 shadow-sm p-4 h-100">
+                    <h5 class="mb-4 font-heading">Manage Payment Options</h5>
+
+                    <form action="payment-option.html">
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            <!-- UPI -->
+                            <label class="position-relative flex-fill mb-0">
+                                <input type="radio" name="payment"
+                                    class="payment-method-input position-absolute opacity-0" checked>
+                                <div class="payment-method-box h-100">
+                                    <i class="fa-solid fa-mobile-screen"></i>
+                                    <span>UPI</span>
+                                </div>
+                            </label>
+
+                            <!-- Cash on Delivery -->
+                            <label class="position-relative flex-fill mb-0">
+                                <input type="radio" name="payment"
+                                    class="payment-method-input position-absolute opacity-0">
+                                <div class="payment-method-box h-100">
+                                    <i class="fa-solid fa-money-bill-1"></i>
+                                    <span>COD</span>
+                                </div>
+                            </label>
+
+                            <!-- Razorpay -->
+                            <label class="position-relative flex-fill mb-0">
+                                <input type="radio" name="payment"
+                                    class="payment-method-input position-absolute opacity-0">
+                                <div class="payment-method-box h-100">
+                                    <i class="fa-brands fa-cc-stripe"></i>
+                                    <span>Razorpay</span>
+                                </div>
+                            </label>
+
+                            <!-- Wallet Payment -->
+                            <label class="position-relative flex-fill mb-0">
+                                <input type="radio" name="payment"
+                                    class="payment-method-input position-absolute opacity-0">
+                                <div class="payment-method-box h-100">
+                                    <i class="fa-solid fa-wallet"></i>
+                                    <span>Wallet</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <button class="btn btn-primary mt-4" type="submit">Save Payment Option</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="border-top border-secondary mt-5 pt-3 text-center small text-muted">
+                <p>&copy; 2026 VIORA. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="user/js/main.js"></script>
+</body>
+
+</html>

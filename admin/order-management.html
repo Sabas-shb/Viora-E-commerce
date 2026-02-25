@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Management | VIORA Admin</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="css/global.css">
+    <!-- Page Specific CSS -->
+    <link rel="stylesheet" href="css/order-management.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h4 class="fw-bold text-success mb-0">VIORA</h4>
+        </div>
+
+        <div class="sidebar-content">
+            <div class="nav-section-title">MAIN MENU</div>
+            <nav class="nav flex-column mb-4">
+                <a class="nav-link" href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+                <a class="nav-link active" href="order-management.html"><i class="fa-solid fa-cart-shopping"></i> Order
+                    Management</a>
+                <a class="nav-link" href="customers.html"><i class="fa-solid fa-users"></i> Customers</a>
+                <a class="nav-link" href="coupon.html"><i class="fa-solid fa-ticket"></i> Coupon Code</a>
+                <a class="nav-link" href="offers.html"><i class="fa-solid fa-tags"></i> Offers</a>
+                <a class="nav-link" href="categories.html"><i class="fa-solid fa-layer-group"></i> Categories</a>
+                <a class="nav-link" href="transaction.html"><i class="fa-solid fa-credit-card"></i> Transaction</a>
+                <a class="nav-link" href="add-brand.html"><i class="fa-regular fa-star"></i> Brand</a>
+            </nav>
+
+            <div class="nav-section-title">PRODUCT</div>
+            <nav class="nav flex-column mb-4">
+                <a class="nav-link" href="add-product.html"><i class="fa-solid fa-circle-plus"></i> Add Products</a>
+
+                <a class="nav-link" href="all-products.html"><i class="fa-solid fa-box"></i> Product List</a>
+                <a class="nav-link" href="product-reviews.html"><i class="fa-regular fa-comment-dots"></i> Product
+                    Reviews</a>
+            </nav>
+
+            <div class="nav-section-title">ADMIN</div>
+            <nav class="nav flex-column mb-4">
+                <a class="nav-link" href="admin-role.html"><i class="fa-regular fa-circle-user"></i> Admin role</a>
+                <a class="nav-link" href="control-authority.html"><i class="fa-solid fa-gear"></i> Control Authority</a>
+            </nav>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="d-flex align-items-center gap-3">
+                <img src="../images/frontimg.jpg" class="rounded-circle object-fit-cover thumb-sm" alt="User">
+                <div class="flex-grow-1">
+                    <h6 class="mb-0 small fw-bold">Admin User</h6>
+                    <p class="mb-0 small text-muted" style="font-size: 10px;">admin@viora.com</p>
+                </div>
+                <a href="login.html" class="text-muted"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+            </div>
+            <div class="mt-3">
+                <a href="../home.html" class="btn btn-sm btn-outline-success w-100"><i
+                        class="fa-solid fa-store me-2"></i> Your Shop</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4 header-top">
+            <h2 class="h5 fw-bold mb-0 page-title-dynamic">Order Management</h2>
+            <div class="d-flex align-items-center gap-3">
+                <!-- Search -->
+                <div class="position-relative d-none d-md-block">
+                    <input type="text" class="form-control form-control-sm rounded-pill ps-4 bg-light border-0"
+                        placeholder="Search data, users, or reports" style="width: 260px;">
+                    <i class="fa-solid fa-search position-absolute text-muted small" style="left: 12px; top: 9px;"></i>
+                </div>
+
+                <!-- Message Icon with Badge -->
+                <a href="messages.html" class="text-secondary position-relative text-decoration-none ms-2">
+                    <i class="fa-regular fa-comment-dots fs-5"></i>
+                    <span
+                        class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"
+                        style="width: 12px; height: 12px; margin-top: 1px; margin-left: -5px;">
+                        <span class="visually-hidden">New messages</span>
+                    </span>
+                </a>
+
+                <!-- Bell Icon -->
+                <a href="#" class="text-secondary text-decoration-none">
+                    <i class="fa-regular fa-bell fs-5"></i>
+                </a>
+
+                <!-- Profile Avatar Only -->
+                <div class="dropdown ms-2">
+                    <a href="#" class="d-block text-decoration-none" data-bs-toggle="dropdown">
+                        <img src="../images/frontimg.jpg"
+                            class="rounded-circle object-fit-cover shadow-sm border border-2 border-white"
+                            style="width: 32px; height: 32px;" alt="User">
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                        <li><a class="dropdown-item small" href="profile.html"><i class="fa-regular fa-user me-2"></i>
+                                Profile</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item small text-danger" href="login.html"><i
+                                    class="fa-solid fa-arrow-right-from-bracket me-2"></i> Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!-- Stats Cards -->
+        <div class="row g-3 mb-4">
+            <!-- Card 1 -->
+            <div class="col-12 col-sm-6 col-md-3">
+                <div class="order-stats-card">
+                    <div class="stats-icon-bg bg-primary bg-opacity-10 text-primary">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-end">
+                        <div>
+                            <p>Total Orders</p>
+                            <h3>1,540</h3>
+                        </div>
+                        <span class="trend-badge bg-success bg-opacity-10 text-success"><i
+                                class="fa-solid fa-arrow-up"></i> 12%</span>
+                    </div>
+                    <small class="text-muted d-block mt-2">Last 7 days</small>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="col-12 col-sm-6 col-md-3">
+                <div class="order-stats-card">
+                    <div class="stats-icon-bg bg-info bg-opacity-10 text-info">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-end">
+                        <div>
+                            <p>New Orders</p>
+                            <h3>54</h3>
+                        </div>
+                        <span class="trend-badge bg-success bg-opacity-10 text-success"><i
+                                class="fa-solid fa-arrow-up"></i> 8%</span>
+                    </div>
+                    <small class="text-muted d-block mt-2">Last 7 days</small>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="col-12 col-sm-6 col-md-3">
+                <div class="order-stats-card">
+                    <div class="stats-icon-bg bg-success bg-opacity-10 text-success">
+                        <i class="fa-solid fa-check-circle"></i>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-end">
+                        <div>
+                            <p>Completed</p>
+                            <h3>892</h3>
+                        </div>
+                        <span class="trend-badge bg-success bg-opacity-10 text-success"><i
+                                class="fa-solid fa-arrow-up"></i> 24%</span>
+                    </div>
+                    <small class="text-muted d-block mt-2">Last 7 days</small>
+                </div>
+            </div>
+            <!-- Card 4 -->
+            <div class="col-12 col-sm-6 col-md-3">
+                <div class="order-stats-card">
+                    <div class="stats-icon-bg bg-danger bg-opacity-10 text-danger">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-end">
+                        <div>
+                            <p>Cancelled</p>
+                            <h3>12</h3>
+                        </div>
+                        <span class="trend-badge bg-danger bg-opacity-10 text-danger"><i
+                                class="fa-solid fa-arrow-down"></i> 2%</span>
+                    </div>
+                    <small class="text-muted d-block mt-2">Last 7 days</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter & Actions -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-body p-2">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                    <!-- Tabs -->
+                    <ul class="nav nav-tabs border-0 flex-nowrap overflow-auto" id="orderFilters">
+                        <li class="nav-item">
+                            <a class="nav-link active text-nowrap" href="#">All Orders</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-nowrap" href="#">Pending</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-nowrap" href="#">Completed</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-nowrap" href="#">Cancelled</a>
+                        </li>
+                    </ul>
+
+                    <!-- Controls -->
+                    <div class="d-flex align-items-center gap-2 w-100 w-md-auto p-2">
+                        <div class="position-relative filter-search-bar flex-grow-1">
+                            <input type="text" id="orderSearch" class="form-control" placeholder="Search order...">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        </div>
+                        <button class="btn btn-outline-secondary"><i class="fa-solid fa-filter"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="orders-table-card mb-4">
+            <div class="table-responsive">
+                <table class="table mb-0 orders-table">
+                    <thead>
+                        <tr>
+                            <th width="40" class="text-center"><input class="form-check-input" type="checkbox"
+                                    id="selectAll"></th>
+                            <th>No</th>
+                            <th>Order ID</th>
+                            <th>Product</th>
+                            <th>Date</th>
+                            <th>Price</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Item 1 -->
+                        <tr>
+                            <td class="text-center"><input class="form-check-input row-checkbox" type="checkbox"></td>
+                            <td>1</td>
+                            <td class="fw-bold">#ORD-00123</td>
+                            <td>
+                                <div class="product-cell">
+                                    <img src="../images/frontimg.jpg" class="product-thumb object-fit-cover thumb-sm"
+                                        alt="Prod">
+                                    <div>
+                                        <div class="fw-bold small">Aviator Classic</div>
+                                        <div class="text-muted small" style="font-size: 11px;">Luxury Shades</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Feb 19, 2026</td>
+                            <td class="fw-bold">&#8377;299.00</td>
+                            <td><span class="badge bg-success bg-opacity-10 text-success rounded-pill px-2">Paid</span>
+                            </td>
+                            <td><span class="status-badge status-delivered">Delivered</span></td>
+                            <td>
+                                <a href="transaction.html" class="btn btn-sm btn-light text-muted"><i
+                                        class="fa-solid fa-eye"></i></a>
+                                <a href="#" class="btn btn-sm btn-light text-muted"><i class="fa-solid fa-pen"></i></a>
+                            </td>
+                        </tr>
+                        <!-- Item 2 -->
+                        <tr>
+                            <td class="text-center"><input class="form-check-input row-checkbox" type="checkbox"></td>
+                            <td>2</td>
+                            <td class="fw-bold">#ORD-00124</td>
+                            <td>
+                                <div class="product-cell">
+                                    <img src="../images/frontimg.jpg" class="product-thumb object-fit-cover thumb-sm"
+                                        alt="Prod">
+                                    <div>
+                                        <div class="fw-bold small">Wayfarer Mate</div>
+                                        <div class="text-muted small" style="font-size: 11px;">Black Edition</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Feb 18, 2026</td>
+                            <td class="fw-bold">&#8377;150.00</td>
+                            <td><span
+                                    class="badge bg-warning bg-opacity-10 text-warning rounded-pill px-2">Unpaid</span>
+                            </td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td>
+                                <a href="transaction.html" class="btn btn-sm btn-light text-muted"><i
+                                        class="fa-solid fa-eye"></i></a>
+                                <a href="#" class="btn btn-sm btn-light text-muted"><i class="fa-solid fa-pen"></i></a>
+                            </td>
+                        </tr>
+                        <!-- Item 3 -->
+                        <tr>
+                            <td class="text-center"><input class="form-check-input row-checkbox" type="checkbox"></td>
+                            <td>3</td>
+                            <td class="fw-bold">#ORD-00125</td>
+                            <td>
+                                <div class="product-cell">
+                                    <img src="../images/frontimg.jpg" class="product-thumb object-fit-cover thumb-sm"
+                                        alt="Prod">
+                                    <div>
+                                        <div class="fw-bold small">Round Metal</div>
+                                        <div class="text-muted small" style="font-size: 11px;">Gold Frame</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Feb 18, 2026</td>
+                            <td class="fw-bold">&#8377;180.50</td>
+                            <td><span class="badge bg-success bg-opacity-10 text-success rounded-pill px-2">Paid</span>
+                            </td>
+                            <td><span class="status-badge status-shipped">Shipped</span></td>
+                            <td>
+                                <a href="transaction.html" class="btn btn-sm btn-light text-muted"><i
+                                        class="fa-solid fa-eye"></i></a>
+                                <a href="#" class="btn btn-sm btn-light text-muted"><i class="fa-solid fa-pen"></i></a>
+                            </td>
+                        </tr>
+                        <!-- Item 4 -->
+                        <tr>
+                            <td class="text-center"><input class="form-check-input row-checkbox" type="checkbox"></td>
+                            <td>4</td>
+                            <td class="fw-bold">#ORD-00126</td>
+                            <td>
+                                <div class="product-cell">
+                                    <img src="https://placehold.co/40x40/f5f5f5/333" class="product-thumb" alt="Prod">
+                                    <div>
+                                        <div class="fw-bold small">Clubmaster</div>
+                                        <div class="text-muted small" style="font-size: 11px;">Tortoise</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Feb 17, 2026</td>
+                            <td class="fw-bold">&#8377;210.00</td>
+                            <td><span
+                                    class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-2">Refunded</span>
+                            </td>
+                            <td><span class="status-badge status-cancelled">Cancelled</span></td>
+                            <td>
+                                <a href="transaction.html" class="btn btn-sm btn-light text-muted"><i
+                                        class="fa-solid fa-eye"></i></a>
+                                <a href="#" class="btn btn-sm btn-light text-muted"><i class="fa-solid fa-pen"></i></a>
+                            </td>
+                        </tr>
+                        <!-- Item 5 -->
+                        <tr>
+                            <td class="text-center"><input class="form-check-input row-checkbox" type="checkbox"></td>
+                            <td>5</td>
+                            <td class="fw-bold">#ORD-00127</td>
+                            <td>
+                                <div class="product-cell">
+                                    <img src="https://placehold.co/40x40/f5f5f5/333" class="product-thumb" alt="Prod">
+                                    <div>
+                                        <div class="fw-bold small">Hexagonal</div>
+                                        <div class="text-muted small" style="font-size: 11px;">Flat Lenses</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Feb 16, 2026</td>
+                            <td class="fw-bold">&#8377;195.00</td>
+                            <td><span class="badge bg-success bg-opacity-10 text-success rounded-pill px-2">Paid</span>
+                            </td>
+                            <td><span class="status-badge status-delivered">Delivered</span></td>
+                            <td>
+                                <a href="transaction.html" class="btn btn-sm btn-light text-muted"><i
+                                        class="fa-solid fa-eye"></i></a>
+                                <a href="#" class="btn btn-sm btn-light text-muted"><i class="fa-solid fa-pen"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1" aria-disabled="true"><i
+                            class="fa-solid fa-chevron-left"></i></a>
+                </li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item">
+                    <a class="page-link" href="#"><i class="fa-solid fa-chevron-right"></i></a>
+                </li>
+            </ul>
+        </nav>
+
+    </div>
+
+    <!-- Toggle Button for Mobile -->
+    <button class="sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/order-management.js"></script>
+</body>
+
+</html>

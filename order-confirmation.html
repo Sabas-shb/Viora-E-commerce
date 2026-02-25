@@ -1,0 +1,270 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation | VIORA</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="user/css/global.css">
+    <style>
+        .tracking-timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .tracking-timeline::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            width: 80%;
+            height: 4px;
+            background-color: #e9ecef;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .tracking-timeline .progress-bar-custom {
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            width: 25%;
+            /* Change this percentage to fill progress */
+            height: 4px;
+            background-color: #198754;
+            transform: translateY(-50%);
+            z-index: 2;
+            transition: width 0.5s ease;
+        }
+
+        .tracking-step {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+        }
+
+        .tracking-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            color: #6c757d;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            border: 4px solid #fff;
+            transition: all 0.3s;
+        }
+
+        .tracking-step.completed .tracking-icon {
+            background-color: #198754;
+            color: #fff;
+        }
+
+        .tracking-step.active .tracking-icon {
+            background-color: #ffc107;
+            color: #fff;
+            box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.2);
+        }
+
+        .tracking-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .tracking-date {
+            font-size: 0.75rem;
+            color: #adb5bd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top bg-white border-bottom py-3">
+        <div class="container-fluid px-4 px-lg-5">
+            <a class="navbar-brand font-heading fw-bold fs-3 text-dark" style="letter-spacing: 2px;" href="home.html">VIORA</a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <i class="fa-solid fa-bars fs-4"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3">
+                    <li class="nav-item"><a class="nav-link " href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link " href="product.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link " href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link " href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex gap-4 align-items-center justify-content-center mt-3 mt-lg-0">
+                    <a href="#" class="text-dark text-decoration-none"><i class="fa-solid fa-magnifying-glass fs-5"></i></a>
+                    <div class="dropdown">
+                        <a href="#" class="text-dark dropdown-toggle text-decoration-none" role="button" data-bs-toggle="dropdown">
+                            <i class="fa-regular fa-user fs-5"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2">
+                            <li><a class="dropdown-item" href="login.html">Login</a></li>
+                            <li><a class="dropdown-item" href="signup.html">Register</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="account.html">My Account</a></li>
+                            <li><a class="dropdown-item text-danger" href="login.html">Logout</a></li>
+                        </ul>
+                    </div>
+                    <a href="wishlist.html" class="text-dark text-decoration-none"><i class="fa-regular fa-heart fs-5"></i></a>
+                    <a href="cart.html" class="text-dark text-decoration-none position-relative">
+                        <i class="fa-solid fa-bag-shopping fs-5"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle bg-accent text-white d-flex justify-content-center align-items-center" 
+                              style="width: 16px; height: 16px; font-size: 0.6rem; padding: 0;">2</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Confirmation & Tracking Content -->
+    <section class="container my-5 pb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center mb-5">
+                <div class="d-inline-flex align-items-center justify-content-center bg-success text-white rounded-circle mb-4"
+                    style="width: 80px; height: 80px;">
+                    <i class="fa-solid fa-check fs-1"></i>
+                </div>
+                <h1 class="font-heading mb-3">Thank you for your order!</h1>
+                <p class="text-muted lead mb-2">Your order has been placed successfully and is being processed.</p>
+                <div class="d-inline-block bg-light px-4 py-2 rounded mt-3 shadow-sm border">
+                    <span class="fw-bold me-2">Order ID:</span>
+                    <span class="text-primary font-monospace">#VRA-847592</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card border-0 shadow-sm p-4 p-md-5 mb-5 rounded-4 bg-white">
+                    <h4 class="font-heading mb-4 text-center">Track Order Status</h4>
+
+                    <!-- Tracking Timeline -->
+                    <div class="tracking-timeline d-flex justify-content-between my-5 position-relative">
+                        <!-- Progress Bar (Controls filled line) -->
+                        <div class="progress-bar-custom"></div>
+
+                        <!-- Step 1 -->
+                        <div class="tracking-step completed" style="width: 25%;">
+                            <div class="tracking-icon shadow-sm"><i class="fa-solid fa-clipboard-check"></i></div>
+                            <div class="tracking-label mt-2">Order Placed</div>
+                            <div class="tracking-date">Today, 10:30 AM</div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="tracking-step active" style="width: 25%;">
+                            <div class="tracking-icon shadow-sm"><i class="fa-solid fa-box-open"></i></div>
+                            <div class="tracking-label mt-2">Processing</div>
+                            <div class="tracking-date">Expected Tommorrow</div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="tracking-step" style="width: 25%;">
+                            <div class="tracking-icon shadow-sm"><i class="fa-solid fa-truck-fast"></i></div>
+                            <div class="tracking-label mt-2">Shipped</div>
+                            <div class="tracking-date">Pending</div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="tracking-step" style="width: 25%;">
+                            <div class="tracking-icon shadow-sm"><i class="fa-solid fa-house-chimney"></i></div>
+                            <div class="tracking-label mt-2">Delivered</div>
+                            <div class="tracking-date">Est. June 15</div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-primary mt-4 border-0 bg-opacity-10 text-center" role="alert">
+                        <i class="fa-solid fa-circle-info me-2"></i> We'll send you an email with tracking details once
+                        your item has shipped.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Summary Condensed -->
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card border-0 bg-light p-4 rounded-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+                        <h5 class="font-heading mb-0">Order Summary</h5>
+                        <a href="my-orders.html" class="text-decoration-none small fw-bold">View Order Details</a>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <h6 class="text-muted small text-uppercase fw-bold mb-3">Shipping Details</h6>
+                            <p class="mb-1 fw-bold">John Doe</p>
+                            <p class="small text-muted mb-1">123 Street Address, Apartment 2B</p>
+                            <p class="small text-muted mb-3">City, State 12345</p>
+                            <p class="small text-muted"><i class="fa-solid fa-phone me-2"></i>+1 234 567 890</p>
+                        </div>
+                        <div class="col-md-6 border-start ps-md-4">
+                            <h6 class="text-muted small text-uppercase fw-bold mb-3">Payment Summary</h6>
+                            <div class="d-flex justify-content-between small mb-2">
+                                <span class="text-muted">Subtotal</span>
+                                <span>₹1750.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between small mb-2">
+                                <span class="text-muted">Shipping</span>
+                                <span class="text-success">Free</span>
+                            </div>
+                            <div class="d-flex justify-content-between small mb-2">
+                                <span class="text-muted">Payment Method</span>
+                                <span>UPI</span>
+                            </div>
+                            <div class="d-flex justify-content-between fw-bold mt-3 pt-3 border-top">
+                                <span>Total Paid</span>
+                                <span>₹1750.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-5">
+                    <a href="product.html" class="btn btn-dark px-4 py-2 me-2">Continue Shopping</a>
+                    <a href="account.html" class="btn btn-outline-dark px-4 py-2">Go to My Account</a>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-5 mt-5">
+        <div class="container py-4">
+            <div class="row g-4">
+                <div class="col-lg-3">
+                    <h5 class="fw-bold mb-4 text-white">Viora</h5>
+                    <p class="small text-secondary mb-3">Get 10% off your first order</p>
+                </div>
+                <div class="col-lg-2">
+                    <h6 class="fw-bold mb-4 text-white">Support</h6>
+                    <ul class="list-unstyled small text-secondary d-flex flex-column gap-2">
+                        <li>Viora@gmail.com</li>
+                        <li>+91 8129103435</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-top border-dark mt-5 pt-4 text-center small text-secondary opacity-50">
+                <p class="mb-0">&copy; Copyright Viora 2026. All right reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="user/js/main.js"></script>
+</body>
+
+</html>

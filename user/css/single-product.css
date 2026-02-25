@@ -1,0 +1,107 @@
+/* Single Product Page Styles */
+
+/* Image Gallery */
+.product-gallery-main {
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: transparent;
+}
+
+.gallery-thumbs {
+    /* Removed, no longer used globally */
+}
+
+/* Vertical Thumbnails */
+.vertical-thumbs .gallery-thumb {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid #eee;
+    opacity: 0.6;
+    transition: all 0.3s;
+    background-color: white;
+}
+
+.vertical-thumbs .gallery-thumb.active,
+.vertical-thumbs .gallery-thumb:hover {
+    border-color: #000;
+    opacity: 1;
+}
+
+.vertical-thumbs .gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Size Buttons */
+.size-btn {
+    width: 40px;
+    height: 40px;
+    transition: all 0.2s;
+}
+
+.size-btn:hover {
+    filter: brightness(0.9);
+}
+
+/* Product Info */
+.product-price {
+    font-size: 1.5rem;
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+.color-option {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-block;
+    margin-right: 10px;
+    border: 2px solid transparent;
+}
+
+.color-option.active {
+    box-shadow: 0 0 0 2px white, 0 0 0 4px var(--color-text-primary);
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 5px;
+    width: 120px;
+    justify-content: space-between;
+}
+
+.quantity-control button {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: #555;
+    padding: 0 10px;
+}
+
+/* Tabs */
+.product-tabs .nav-tabs {
+    border-bottom: 2px solid #eee;
+}
+
+.product-tabs .nav-link {
+    border: none;
+    color: #888;
+    font-weight: 500;
+    padding: 15px 0;
+    margin-right: 30px;
+    background: transparent;
+}
+
+.product-tabs .nav-link.active {
+    color: var(--color-text-primary);
+    border-bottom: 2px solid var(--color-accent);
+    margin-bottom: -2px;
+}

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Dashboard | VIORA Admin</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link href="css/global.css" rel="stylesheet" />
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h4 class="fw-bold text-success mb-0">VIORA</h4>
+        </div>
+        <div class="sidebar-content">
+            <div class="nav-section-title">MAIN MENU</div>
+            <nav class="nav flex-column mb-4">
+                <a class="nav-link active" href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+                <a class="nav-link" href="order-management.html"><i class="fa-solid fa-cart-shopping"></i> Order
+                    Management</a>
+                <a class="nav-link" href="customers.html"><i class="fa-solid fa-users"></i> Customers</a>
+                <a class="nav-link" href="coupon.html"><i class="fa-solid fa-ticket"></i> Coupon Code</a>
+                <a class="nav-link" href="offers.html"><i class="fa-solid fa-tags"></i> Offers</a>
+                <a class="nav-link" href="categories.html"><i class="fa-solid fa-layer-group"></i> Categories</a>
+                <a class="nav-link" href="transaction.html"><i class="fa-solid fa-credit-card"></i> Transaction</a>
+                <a class="nav-link" href="add-brand.html"><i class="fa-regular fa-star"></i> Brand</a>
+            </nav>
+            <div class="nav-section-title">PRODUCT</div>
+            <nav class="nav flex-column mb-4">
+                <a class="nav-link" href="add-product.html"><i class="fa-solid fa-circle-plus"></i> Add Products</a>
+
+                <a class="nav-link" href="all-products.html"><i class="fa-solid fa-box"></i> Product List</a>
+                <a class="nav-link" href="product-reviews.html"><i class="fa-regular fa-comment-dots"></i> Product
+                    Reviews</a>
+            </nav>
+            <div class="nav-section-title">ADMIN</div>
+            <nav class="nav flex-column mb-4">
+                <a class="nav-link" href="admin-role.html"><i class="fa-regular fa-circle-user"></i> Admin role</a>
+                <a class="nav-link" href="control-authority.html"><i class="fa-solid fa-gear"></i> Control Authority</a>
+            </nav>
+        </div>
+        <div class="sidebar-footer">
+            <div class="d-flex align-items-center gap-3">
+                <img alt="User" class="rounded-circle object-fit-cover thumb-sm" src="../images/frontimg.jpg" />
+                <div class="flex-grow-1">
+                    <h6 class="mb-0 small fw-bold">Viora Admin</h6>
+                    <p class="mb-0 small text-muted" style="font-size: 10px;">admin@viora.com</p>
+                </div>
+                <a class="text-muted" href="login.html"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+            </div>
+            <div class="mt-3">
+                <a class="btn btn-sm btn-outline-success w-100" href="../home.html"><i
+                        class="fa-solid fa-store me-2"></i> Your Shop</a>
+            </div>
+        </div>
+    </div>
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4 header-top">
+            <h2 class="h5 fw-bold mb-0 page-title-dynamic">Dashboard</h2>
+            <div class="d-flex align-items-center gap-3">
+                <!-- Search -->
+                <div class="position-relative d-none d-md-block">
+                    <input class="form-control form-control-sm rounded-pill ps-4 bg-light border-0"
+                        placeholder="Search data, users, or reports" style="width: 260px;" type="text" />
+                    <i class="fa-solid fa-search position-absolute text-muted small" style="left: 12px; top: 9px;"></i>
+                </div>
+                <!-- Message Icon with Badge -->
+                <a class="text-secondary position-relative text-decoration-none ms-2" href="messages.html">
+                    <i class="fa-regular fa-comment-dots fs-5"></i>
+                    <span
+                        class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"
+                        style="width: 12px; height: 12px; margin-top: 1px; margin-left: -5px;">
+                        <span class="visually-hidden">New messages</span>
+                    </span>
+                </a>
+                <!-- Bell Icon -->
+                <a class="text-secondary text-decoration-none" href="#">
+                    <i class="fa-regular fa-bell fs-5"></i>
+                </a>
+                <!-- Profile Avatar Only -->
+                <div class="dropdown ms-2">
+                    <a class="d-block text-decoration-none" data-bs-toggle="dropdown" href="#">
+                        <img alt="User" class="rounded-circle object-fit-cover shadow-sm border border-2 border-white"
+                            src="../images/frontimg.jpg" style="width: 32px; height: 32px;" />
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                        <li><a class="dropdown-item small" href="profile.html"><i class="fa-regular fa-user me-2"></i>
+                                Profile</a></li>
+                        <li>
+                            <hr class="dropdown-divider" />
+                        </li>
+                        <li><a class="dropdown-item small text-danger" href="login.html"><i
+                                    class="fa-solid fa-arrow-right-from-bracket me-2"></i> Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Left Column (Main Stats & Tables) -->
+            <div class="col-lg-9">
+                <!-- Stats Row -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="dashboard-card h-100">
+                            <div class="d-flex justify-content-between mb-3">
+                                <h6 class="text-muted mb-0">Total Sales</h6>
+                                <i class="fa-solid fa-ellipsis-vertical text-muted"></i>
+                            </div>
+                            <h3 class="fw-bold mb-1">&#8377;350K</h3>
+                            <div class="d-flex align-items-center gap-2 mb-4">
+                                <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-2 py-1"><i
+                                        class="fa-solid fa-arrow-up sm-icon"></i> 10.4%</span>
+                                <span class="text-muted small">Previous 7 days (&#8377;25K)</span>
+                            </div>
+                            <div class="text-end">
+                                <a class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 small-btn"
+                                    href="transaction.html">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="dashboard-card h-100">
+                            <div class="d-flex justify-content-between mb-3">
+                                <h6 class="text-muted mb-0">Total Orders</h6>
+                                <i class="fa-solid fa-ellipsis-vertical text-muted"></i>
+                            </div>
+                            <h3 class="fw-bold mb-1">10.7K</h3>
+                            <div class="d-flex align-items-center gap-2 mb-4">
+                                <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-2 py-1"><i
+                                        class="fa-solid fa-arrow-up sm-icon"></i> 10.4%</span>
+                                <span class="text-muted small">Previous 7 days (7.6K)</span>
+                            </div>
+                            <div class="text-end">
+                                <a class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 small-btn"
+                                    href="order-management.html">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="dashboard-card h-100">
+                            <div class="d-flex justify-content-between mb-3">
+                                <h6 class="text-muted mb-0">Pending &amp; Canceled</h6>
+                                <i class="fa-solid fa-ellipsis-vertical text-muted"></i>
+                            </div>
+                            <div class="row">
+                                <div class="col-6">
+                                    <h6 class="mb-1 fw-bold">Pending</h6>
+                                    <h5 class="fw-bold mb-1">509</h5>
+                                    <small class="text-success"><i class="fa-solid fa-arrow-up"></i> 204</small>
+                                </div>
+                                <div class="col-6 border-start">
+                                    <h6 class="mb-1 fw-bold">Canceled</h6>
+                                    <h5 class="fw-bold mb-1 text-danger">94</h5>
+                                    <small class="text-danger"><i class="fa-solid fa-arrow-down"></i> 3.4%</small>
+                                </div>
+                            </div>
+                            <div class="text-end mt-3">
+                                <a class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 small-btn"
+                                    href="order-management.html">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Report Chart Section -->
+                <div class="dashboard-card mb-4 p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-bold mb-0">Report for this week</h5>
+                        <div class="btn-group btn-group-sm">
+                            <button class="btn btn-outline-secondary active">This week</button>
+                            <button class="btn btn-outline-secondary">Last week</button>
+                        </div>
+                    </div>
+                    <!-- Key Metrics Row -->
+                    <div class="d-flex gap-5 mb-4 border-bottom pb-3">
+                        <div>
+                            <h4 class="fw-bold mb-0">52k</h4>
+                            <small class="text-muted">Customers</small>
+                            <div class="mt-1 bg-success" style="height: 3px; width: 40px;"></div>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold mb-0 text-muted">3.5k</h4>
+                            <small class="text-muted">Total Products</small>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold mb-0 text-muted">2.5k</h4>
+                            <small class="text-muted">Stock Products</small>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold mb-0 text-muted">0.5k</h4>
+                            <small class="text-muted">Out of Stock</small>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold mb-0 text-muted">250k</h4>
+                            <small class="text-muted">Revenue</small>
+                        </div>
+                    </div>
+                    <!-- Chart Canvas -->
+                    <div style="height: 300px;">
+                        <canvas id="reportChart"></canvas>
+                    </div>
+                </div>
+                <!-- Transactions & Best Selling -->
+                <div class="row g-3">
+                    <!-- Transactions -->
+                    <div class="col-12">
+                        <div class="dashboard-card h-100 p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-bold mb-0">Transaction</h5>
+                                <button class="btn btn-sm btn-outline-secondary rounded-pill"><i
+                                        class="fa-solid fa-filter me-1"></i> Filter</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table align-middle table-borderless table-hover">
+                                    <thead class="text-muted small">
+                                        <tr>
+                                            <th>No.</th>
+                                            <th>ID Customer</th>
+                                            <th>Order Date</th>
+                                            <th>Status</th>
+                                            <th>Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1.</td>
+                                            <td>#6545</td>
+                                            <td>01, Oct. | 11:29 am</td>
+                                            <td><span
+                                                    class="badge bg-success bg-opacity-10 text-success rounded-pill">Paid</span>
+                                            </td>
+                                            <td class="fw-bold">&#8377;64</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2.</td>
+                                            <td>#5432</td>
+                                            <td>01, Oct. | 10:09 am</td>
+                                            <td><span
+                                                    class="badge bg-warning bg-opacity-10 text-warning rounded-pill">Pending</span>
+                                            </td>
+                                            <td class="fw-bold">&#8377;337</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3.</td>
+                                            <td>#6652</td>
+                                            <td>01, Oct. | 11:29 am</td>
+                                            <td><span
+                                                    class="badge bg-success bg-opacity-10 text-success rounded-pill">Paid</span>
+                                            </td>
+                                            <td class="fw-bold">&#8377;156</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="text-end">
+                                <a class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 small-btn"
+                                    href="transaction.html">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Best Selling Product -->
+                    <div class="col-12">
+                        <div class="dashboard-card h-100 p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-bold mb-0">Best selling product</h5>
+                                <button class="btn btn-sm btn-outline-secondary rounded-pill"><i
+                                        class="fa-solid fa-filter me-1"></i> Filter</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table align-middle table-borderless">
+                                    <thead class="text-muted small bg-light rounded">
+                                        <tr>
+                                            <th class="ps-3 border-start-0 rounded-start">PRODUCT</th>
+                                            <th>TOTAL ORDER</th>
+                                            <th>STATUS</th>
+                                            <th class="pe-3 border-end-0 rounded-end">PRICE</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="ps-3">
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <img alt="P" class="rounded object-fit-cover thumb-sm"
+                                                        src="../images/frontimg.jpg" />
+                                                    <span class="fw-bold small">Aviator Classic</span>
+                                                </div>
+                                            </td>
+                                            <td>324</td>
+                                            <td><small class="text-success"><i class="fa-solid fa-circle sm-dot"></i>
+                                                    Stock</small></td>
+                                            <td class="fw-bold">&#8377;999.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="ps-3">
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <img alt="P" class="rounded object-fit-cover thumb-sm"
+                                                        src="../images/frontimg.jpg" />
+                                                    <span class="fw-bold small">Wayfarer Standard</span>
+                                                </div>
+                                            </td>
+                                            <td>54</td>
+                                            <td><small class="text-danger"><i class="fa-solid fa-circle sm-dot"></i>
+                                                    Stock out</small></td>
+                                            <td class="fw-bold">&#8377;199.00</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="text-end">
+                                <a class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 small-btn"
+                                    href="all-products.html">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Column (Widgets) -->
+            <div class="col-lg-3">
+                <!-- Top Products Widget -->
+                <div class="dashboard-card p-4 mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="fw-bold mb-0">Top Products</h6>
+                        <a class="text-muted small text-decoration-none" href="#">All products</a>
+                    </div>
+                    <div class="mb-3">
+                        <input class="form-control form-control-sm rounded-pill bg-light border-0" placeholder="Search"
+                            type="text" />
+                    </div>
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img alt="P" class="rounded ui-rounded object-fit-cover thumb-sm"
+                            src="../images/frontimg.jpg" />
+                        <div class="flex-grow-1">
+                            <h6 class="mb-0 small fw-bold">Aviator Classic</h6>
+                            <small class="text-muted" style="font-size: 10px;">Item: #PROD-001</small>
+                        </div>
+                        <span class="fw-bold small">&#8377;999.00</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img alt="P" class="rounded ui-rounded object-fit-cover thumb-sm"
+                            src="../images/frontimg.jpg" />
+                        <div class="flex-grow-1">
+                            <h6 class="mb-0 small fw-bold">Wayfarer Black</h6>
+                            <small class="text-muted" style="font-size: 10px;">Item: #PROD-002</small>
+                        </div>
+                        <span class="fw-bold small">&#8377;72.40</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img alt="P" class="rounded ui-rounded object-fit-cover thumb-sm"
+                            src="../images/frontimg.jpg" />
+                        <div class="flex-grow-1">
+                            <h6 class="mb-0 small fw-bold">Round Metal</h6>
+                            <small class="text-muted" style="font-size: 10px;">Item: #PROD-003</small>
+                        </div>
+                        <span class="fw-bold small">&#8377;35.00</span>
+                    </div>
+                </div>
+                <!-- Add New Product Widget -->
+                <div class="dashboard-card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="fw-bold mb-0">Add New Product</h6>
+                        <a class="text-primary small text-decoration-none" href="add-product.html"><i
+                                class="fa-solid fa-plus-circle"></i> Add New</a>
+                    </div>
+                    <div class="list-group list-group-flush small">
+                        <div class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span><i class="fa-solid fa-glasses me-2 text-muted"></i> Sunglasses</span>
+                            <i class="fa-solid fa-chevron-right text-muted" style="font-size: 10px;"></i>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span><i class="fa-solid fa-eye me-2 text-muted"></i> Eyeglasses</span>
+                            <i class="fa-solid fa-chevron-right text-muted" style="font-size: 10px;"></i>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span><i class="fa-solid fa-house me-2 text-muted"></i> Accessories</span>
+                            <i class="fa-solid fa-chevron-right text-muted" style="font-size: 10px;"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3 pt-3 border-top">
+                        <h6 class="text-muted small mb-3">Product:</h6>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="bg-light rounded p-1"><i class="fa-solid fa-glasses"></i></div>
+                                <div>
+                                    <h6 class="mb-0 small fw-bold">Smart Frame</h6>
+                                    <span class="text-success small fw-bold">&#8377;229.00</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-sm btn-success rounded-circle p-0"
+                                style="width: 24px; height: 24px;"><i class="fa-solid fa-plus"
+                                    style="font-size: 10px;"></i></button>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="bg-light rounded p-1"><i class="fa-solid fa-wallet"></i></div>
+                                <div>
+                                    <h6 class="mb-0 small fw-bold">Leather Case</h6>
+                                    <span class="text-success small fw-bold">&#8377;19.99</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-sm btn-success rounded-circle p-0"
+                                style="width: 24px; height: 24px;"><i class="fa-solid fa-plus"
+                                    style="font-size: 10px;"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Toggle Button for Mobile -->
+    <button class="sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Initialize Charts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Sidebar Toggle
+            const toggleBtn = document.querySelector('.sidebar-toggle');
+            const sidebar = document.querySelector('.sidebar');
+            if (toggleBtn && sidebar) {
+                toggleBtn.addEventListener('click', () => sidebar.classList.toggle('show'));
+            }
+
+            // Report Chart (Area)
+            const ctxReport = document.getElementById('reportChart').getContext('2d');
+            new Chart(ctxReport, {
+                type: 'line',
+                data: {
+                    labels: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+                    datasets: [{
+                        label: 'Customers',
+                        data: [15000, 32000, 20000, 48000, 30000, 40000, 38000],
+                        borderColor: '#2E7D32',
+                        backgroundColor: (context) => {
+                            const ctx = context.chart.ctx;
+                            const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+                            gradient.addColorStop(0, 'rgba(46, 125, 50, 0.4)');
+                            gradient.addColorStop(1, 'rgba(46, 125, 50, 0)');
+                            return gradient;
+                        },
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#2E7D32',
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { borderDash: [5, 5] },
+                            ticks: { callback: function (value) { return value / 1000 + 'k'; } }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+
+
+        });
+    </script>
+</body>
+
+</html>
